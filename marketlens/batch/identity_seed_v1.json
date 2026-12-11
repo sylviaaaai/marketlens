@@ -1,0 +1,1135 @@
+{
+  "version": "marketlens_identity_seed_v1",
+  "sources": {
+    "estee": "https://www.esteelauder.com.cn/products/35892/",
+    "ysl": "https://www.yslbeautycn.com/product/YSLAHN01/",
+    "lancome": "https://www.lancome.com.cn/product/LA953700UX/",
+    "bobbi": "https://www.bobbibrown.com.cn/",
+    "carslan": "https://www.carslan.com.cn/product-info-1/120",
+    "burberry": "https://us.burberry.com/beyond-wear-perfecting-matte-foundation-100-medium-deep-cool-p40832931",
+    "loccitane": "https://www.hkexnews.hk/listedco/listconews/sehk/2010/0426/00973_785828/c133.pdf#page=8",
+    "caudalie": "https://brand.metroer.com/brand/209",
+    "lelabo": "https://www.lelabofragrances.com/",
+    "aesop": "https://www.aesop.com.cn/",
+    "mac": "https://www.maccosmetics.com.cn/",
+    "dior": "https://www.dior.cn/zh_cn/beauty/products/Y0294001",
+    "chanel": "https://www.chanel.com/tw/makeup/face/c/5x1x6/",
+    "flower": "https://static.cninfo.com.cn/finalpage/2026-06-13/1225368798.PDF#page=2"
+  },
+  "entities": [
+    {
+      "id": "entity_76fbcb1c75d446c99924214b3d2f69c0",
+      "name": "雅诗兰黛",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "confirmed",
+      "source": "estee"
+    },
+    {
+      "id": "entity_4933216c95274fe3b8f4737f0556e3d3",
+      "name": "Double Wear",
+      "kind": "family",
+      "parent_id": "entity_76fbcb1c75d446c99924214b3d2f69c0",
+      "category": "粉底液",
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "confirmed",
+      "source": "estee"
+    },
+    {
+      "id": "entity_4102cbe01c3e4d6d9d08926d9560cb02",
+      "name": "YSL",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "confirmed",
+      "source": "ysl"
+    },
+    {
+      "id": "entity_56616d93567c48fd82688757ff705c01",
+      "name": "香奈儿",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "candidate",
+      "source": "chanel"
+    },
+    {
+      "id": "entity_ca9b90bad8d74fd7a45adb225c3ee943",
+      "name": "迪奥",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "candidate",
+      "source": "dior"
+    },
+    {
+      "id": "entity_936429c33eff426a9310da7ff85a345f",
+      "name": "巴宝莉",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "confirmed",
+      "source": "burberry"
+    },
+    {
+      "id": "entity_d58aa0aa2e6347b58be77dd2cfdad88c",
+      "name": "圣罗兰",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "deprecated",
+      "source": "ysl"
+    },
+    {
+      "id": "entity_40733e55171b45ad99bfaf3789bc8f2c",
+      "name": "MAC",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "confirmed",
+      "source": "mac"
+    },
+    {
+      "id": "entity_0573ed68cb5c49b39eeb31beecc7bfa5",
+      "name": "兰蔻",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "confirmed",
+      "source": "lancome"
+    },
+    {
+      "id": "entity_c259b1edcf794a1486d3e296ac0872be",
+      "name": "菁纯",
+      "kind": "family",
+      "parent_id": "entity_0573ed68cb5c49b39eeb31beecc7bfa5",
+      "category": "粉底液",
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "confirmed",
+      "source": "lancome"
+    },
+    {
+      "id": "entity_2bc45542a8c44dae80353f1fa91f58ee",
+      "name": "Double Wear",
+      "kind": "product",
+      "parent_id": "entity_4933216c95274fe3b8f4737f0556e3d3",
+      "category": "粉底液",
+      "model": null,
+      "generation": "二代",
+      "variant": null,
+      "status": "confirmed",
+      "source": "estee"
+    },
+    {
+      "id": "entity_9c877e49d3344a788fc26a4b66007298",
+      "name": "风衣",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "deprecated",
+      "source": "burberry"
+    },
+    {
+      "id": "entity_a0169a263b2b452db88ad72aeccbc469",
+      "name": "卡姿兰",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "confirmed",
+      "source": "carslan"
+    },
+    {
+      "id": "entity_35ffd79e73d245499da4d4a9719f056a",
+      "name": "小夜猫粉底液",
+      "kind": "product",
+      "parent_id": "entity_a0169a263b2b452db88ad72aeccbc469",
+      "category": "粉底液",
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "confirmed",
+      "source": "carslan"
+    },
+    {
+      "id": "entity_56b45fb63db24b3a8088eafeb95e87b5",
+      "name": "小奶猫粉底液",
+      "kind": "product",
+      "parent_id": "entity_a0169a263b2b452db88ad72aeccbc469",
+      "category": "粉底液",
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "confirmed",
+      "source": "carslan"
+    },
+    {
+      "id": "entity_f44b43f00aa545c8866a1b8a5274eaa6",
+      "name": "沁水",
+      "kind": "family",
+      "parent_id": "entity_76fbcb1c75d446c99924214b3d2f69c0",
+      "category": "粉底液",
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "confirmed",
+      "source": "estee"
+    },
+    {
+      "id": "entity_5c697f221dc1432d9083da643616fe29",
+      "name": "Chanel",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "candidate",
+      "source": "chanel"
+    },
+    {
+      "id": "entity_b2cc43562ab64c0aa7eabd0fdfbfdf9d",
+      "name": "恒久",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "deprecated",
+      "source": "ysl"
+    },
+    {
+      "id": "entity_0f44dbb385904410930690e22370856f",
+      "name": "LANCOME",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "candidate",
+      "source": "lancome"
+    },
+    {
+      "id": "entity_13efe70d56e845cf89cbb7881749bcaf",
+      "name": "夜猫系列",
+      "kind": "family",
+      "parent_id": "entity_a0169a263b2b452db88ad72aeccbc469",
+      "category": "粉底液",
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "confirmed",
+      "source": "carslan"
+    },
+    {
+      "id": "entity_75165c8516cf4b6689e8ab171d7d2b81",
+      "name": "恒久",
+      "kind": "family",
+      "parent_id": "entity_4102cbe01c3e4d6d9d08926d9560cb02",
+      "category": "粉底液",
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "confirmed",
+      "source": "ysl"
+    },
+    {
+      "id": "entity_a3c7b7f2aafe479da7e79fe7493c576b",
+      "name": "沁水",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "deprecated",
+      "source": "estee"
+    },
+    {
+      "id": "entity_cb99457ce43c4bc394f0756a47c9e1f1",
+      "name": "虫草",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "deprecated",
+      "source": "bobbi"
+    },
+    {
+      "id": "entity_9757e634ae43473eac2cc6c9110733eb",
+      "name": "花知晓",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "candidate",
+      "source": "flower"
+    },
+    {
+      "id": "entity_9643a7b08b94433bb962828cb21f7938",
+      "name": "芭比波朗",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "confirmed",
+      "source": "bobbi"
+    },
+    {
+      "id": "entity_bfb0eb1001bb4981bc521d640ab3136b",
+      "name": "Dior",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "candidate",
+      "source": "dior"
+    },
+    {
+      "id": "entity_7a931cf748894be4b95fcfd467c4e6fa",
+      "name": "Burberry",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "confirmed",
+      "source": "burberry"
+    },
+    {
+      "id": "entity_cf4ffc01e2324a3e8403934bc3f36662",
+      "name": "Lancôme",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "candidate",
+      "source": "lancome"
+    },
+    {
+      "id": "entity_601284834681478a9d6bf20d4ae3bf38",
+      "name": "芭比布朗",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "candidate",
+      "source": "bobbi"
+    },
+    {
+      "id": "entity_80608464082c4a628c193f59d1a5a8a6",
+      "name": "虫草粉底液",
+      "kind": "family",
+      "parent_id": "entity_9643a7b08b94433bb962828cb21f7938",
+      "category": "粉底液",
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "confirmed",
+      "source": "bobbi"
+    },
+    {
+      "id": "entity_8db79c03de4043bc8941bc320d7c2e48",
+      "name": "Bobbi Brown",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "candidate",
+      "source": "bobbi"
+    },
+    {
+      "id": "entity_a1bd3708e3aa49039e3169d42cb55c5f",
+      "name": "菁纯",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "deprecated",
+      "source": "lancome"
+    },
+    {
+      "id": "entity_3bf5983f3650463a819292a8d15aad1e",
+      "name": "DW",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "deprecated",
+      "source": "estee"
+    },
+    {
+      "id": "entity_70b47fd9cbcc4dccb2672e0c33e822b9",
+      "name": "持妆",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "deprecated",
+      "source": "estee"
+    },
+    {
+      "id": "entity_ba832a4043024701adbe664965b030cf",
+      "name": "L'Occitane",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "confirmed",
+      "source": "loccitane"
+    },
+    {
+      "id": "entity_288b4480acf94ff4a203e711c5a91da1",
+      "name": "Le Labo",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "confirmed",
+      "source": "lelabo"
+    },
+    {
+      "id": "entity_97ff4abc4e9b47598efbed2d730af083",
+      "name": "Aesop",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "candidate",
+      "source": "aesop"
+    },
+    {
+      "id": "entity_3a469a5a53514ec58e6570bc6fddb646",
+      "name": "欧缇丽",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "candidate",
+      "source": "caudalie"
+    },
+    {
+      "id": "entity_539b91b9add74e9aa225f263d1fa80c1",
+      "name": "欧舒丹",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "candidate",
+      "source": "loccitane"
+    },
+    {
+      "id": "entity_262bf2989caa4e8381ab7e132623bd0b",
+      "name": "伊索",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "candidate",
+      "source": "aesop"
+    },
+    {
+      "id": "entity_73d40188397f4f659122590c58cd0f47",
+      "name": "Caudalie",
+      "kind": "brand",
+      "parent_id": null,
+      "category": null,
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "confirmed",
+      "source": "caudalie"
+    },
+    {
+      "id": "entity_fc5981c4743844de84c883e0ab85468e",
+      "name": "小奶猫粉底液",
+      "kind": "family",
+      "parent_id": "entity_a0169a263b2b452db88ad72aeccbc469",
+      "category": "粉底液",
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "confirmed",
+      "source": "carslan"
+    },
+    {
+      "id": "entity_57f8b36367ba4d028d53d5d9fe7d16a4",
+      "name": "Beyond Wear Perfecting Matte Foundation",
+      "kind": "family",
+      "parent_id": "entity_7a931cf748894be4b95fcfd467c4e6fa",
+      "category": "粉底液",
+      "model": null,
+      "generation": null,
+      "variant": null,
+      "status": "confirmed",
+      "source": "burberry"
+    }
+  ],
+  "aliases": [
+    {
+      "id": "alias_8ac977401e4c48cba606d1a4df64729f",
+      "surface": "MAC",
+      "entity_id": "entity_40733e55171b45ad99bfaf3789bc8f2c",
+      "brand_scope": "entity_40733e55171b45ad99bfaf3789bc8f2c",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "mac"
+    },
+    {
+      "id": "alias_66eb1964abfc4c3c849c14a9f1e198ee",
+      "surface": "小夜猫",
+      "entity_id": "entity_35ffd79e73d245499da4d4a9719f056a",
+      "brand_scope": "entity_a0169a263b2b452db88ad72aeccbc469",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "carslan"
+    },
+    {
+      "id": "alias_0a3e1e4a0151449192de9ff8c702a223",
+      "surface": "小夜猫粉底液",
+      "entity_id": "entity_35ffd79e73d245499da4d4a9719f056a",
+      "brand_scope": "entity_a0169a263b2b452db88ad72aeccbc469",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "carslan"
+    },
+    {
+      "id": "alias_d3b7b18d6e7c4a93acdd87e929aa3d93",
+      "surface": "卡姿兰小夜猫",
+      "entity_id": "entity_35ffd79e73d245499da4d4a9719f056a",
+      "brand_scope": "entity_a0169a263b2b452db88ad72aeccbc469",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "carslan"
+    },
+    {
+      "id": "alias_c927356ba55a416d917274977d14ce4f",
+      "surface": "卡姿兰小夜猫粉底液",
+      "entity_id": "entity_35ffd79e73d245499da4d4a9719f056a",
+      "brand_scope": "entity_a0169a263b2b452db88ad72aeccbc469",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "carslan"
+    },
+    {
+      "id": "alias_55fef116d093426790089e263bf9c709",
+      "surface": "小奶猫",
+      "entity_id": "entity_56b45fb63db24b3a8088eafeb95e87b5",
+      "brand_scope": "entity_a0169a263b2b452db88ad72aeccbc469",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "carslan"
+    },
+    {
+      "id": "alias_e3e30ce659804c3eb8dfa74f27630172",
+      "surface": "小奶猫粉底液",
+      "entity_id": "entity_56b45fb63db24b3a8088eafeb95e87b5",
+      "brand_scope": "entity_a0169a263b2b452db88ad72aeccbc469",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "carslan"
+    },
+    {
+      "id": "alias_7f7d041a80d2407a8ea343494e81f785",
+      "surface": "卡姿兰小奶猫",
+      "entity_id": "entity_56b45fb63db24b3a8088eafeb95e87b5",
+      "brand_scope": "entity_a0169a263b2b452db88ad72aeccbc469",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "carslan"
+    },
+    {
+      "id": "alias_a7c4b696af684173ba2dbe6b4020e585",
+      "surface": "卡姿兰小奶猫粉底液",
+      "entity_id": "entity_56b45fb63db24b3a8088eafeb95e87b5",
+      "brand_scope": "entity_a0169a263b2b452db88ad72aeccbc469",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "carslan"
+    },
+    {
+      "id": "alias_fd1cb7f36e9c43b1a2c192c278573e91",
+      "surface": "巴宝莉",
+      "entity_id": "entity_936429c33eff426a9310da7ff85a345f",
+      "brand_scope": "entity_936429c33eff426a9310da7ff85a345f",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "burberry"
+    },
+    {
+      "id": "alias_da4467c1a5974da7a0aa437eee4cb253",
+      "surface": "Burberry",
+      "entity_id": "entity_936429c33eff426a9310da7ff85a345f",
+      "brand_scope": "entity_936429c33eff426a9310da7ff85a345f",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "burberry"
+    },
+    {
+      "id": "alias_76c3e1e1ec914dc39b1c06b967fafefd",
+      "surface": "YSL",
+      "entity_id": "entity_4102cbe01c3e4d6d9d08926d9560cb02",
+      "brand_scope": "entity_4102cbe01c3e4d6d9d08926d9560cb02",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "ysl"
+    },
+    {
+      "id": "alias_3b5228eb1b1b4c66a2ef856adcb2f70e",
+      "surface": "圣罗兰",
+      "entity_id": "entity_4102cbe01c3e4d6d9d08926d9560cb02",
+      "brand_scope": "entity_4102cbe01c3e4d6d9d08926d9560cb02",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "ysl"
+    },
+    {
+      "id": "alias_7bf20f64aa9a47c995c2b3de6c3a5071",
+      "surface": "Lelabo",
+      "entity_id": "entity_ba832a4043024701adbe664965b030cf",
+      "brand_scope": "entity_ba832a4043024701adbe664965b030cf",
+      "category_scope": "护手霜",
+      "status": "rejected",
+      "source": "loccitane"
+    },
+    {
+      "id": "alias_977b2c9fa4f04169a457fbec8d8f4461",
+      "surface": "L'Occitane",
+      "entity_id": "entity_ba832a4043024701adbe664965b030cf",
+      "brand_scope": null,
+      "category_scope": null,
+      "status": "confirmed",
+      "source": "loccitane"
+    },
+    {
+      "id": "alias_a3cb6c5374ba43c3bd40794b37c6a959",
+      "surface": "欧舒丹",
+      "entity_id": "entity_ba832a4043024701adbe664965b030cf",
+      "brand_scope": null,
+      "category_scope": null,
+      "status": "confirmed",
+      "source": "loccitane"
+    },
+    {
+      "id": "alias_049feb96bc6e45ac8a17370340ca1b2f",
+      "surface": "Caudalie",
+      "entity_id": "entity_73d40188397f4f659122590c58cd0f47",
+      "brand_scope": null,
+      "category_scope": null,
+      "status": "confirmed",
+      "source": "caudalie"
+    },
+    {
+      "id": "alias_70f5ca681db24abc8515f3f1ccda82b9",
+      "surface": "欧缇丽",
+      "entity_id": "entity_73d40188397f4f659122590c58cd0f47",
+      "brand_scope": null,
+      "category_scope": null,
+      "status": "confirmed",
+      "source": "caudalie"
+    },
+    {
+      "id": "alias_f625d621cded48f7a436d1fb2c10504a",
+      "surface": "Le Labo",
+      "entity_id": "entity_288b4480acf94ff4a203e711c5a91da1",
+      "brand_scope": null,
+      "category_scope": null,
+      "status": "confirmed",
+      "source": "lelabo"
+    },
+    {
+      "id": "alias_76e72e9457504bf4bc579ef65cb09b02",
+      "surface": "伊索",
+      "entity_id": "entity_97ff4abc4e9b47598efbed2d730af083",
+      "brand_scope": null,
+      "category_scope": null,
+      "status": "confirmed",
+      "source": "aesop"
+    },
+    {
+      "id": "alias_0057024eb7584f7fa475981150b774b8",
+      "surface": "Aesop",
+      "entity_id": "entity_97ff4abc4e9b47598efbed2d730af083",
+      "brand_scope": null,
+      "category_scope": null,
+      "status": "confirmed",
+      "source": "aesop"
+    },
+    {
+      "id": "alias_5df8ae394497446eb3289b6aa184a1ec",
+      "surface": "雅诗兰黛",
+      "entity_id": "entity_76fbcb1c75d446c99924214b3d2f69c0",
+      "brand_scope": null,
+      "category_scope": null,
+      "status": "confirmed",
+      "source": "estee"
+    },
+    {
+      "id": "alias_046d5e38ebb24109a2ac73bb8d4468e4",
+      "surface": "Estée Lauder",
+      "entity_id": "entity_76fbcb1c75d446c99924214b3d2f69c0",
+      "brand_scope": null,
+      "category_scope": null,
+      "status": "confirmed",
+      "source": "estee"
+    },
+    {
+      "id": "alias_5350278a88b34dcf863ba13d5f837c28",
+      "surface": "Estee Lauder",
+      "entity_id": "entity_76fbcb1c75d446c99924214b3d2f69c0",
+      "brand_scope": null,
+      "category_scope": null,
+      "status": "confirmed",
+      "source": "estee"
+    },
+    {
+      "id": "alias_713ee5748d684170a139931296774465",
+      "surface": "YSL",
+      "entity_id": "entity_4102cbe01c3e4d6d9d08926d9560cb02",
+      "brand_scope": null,
+      "category_scope": null,
+      "status": "confirmed",
+      "source": "ysl"
+    },
+    {
+      "id": "alias_087253659d4e481480828cc837d41a43",
+      "surface": "圣罗兰",
+      "entity_id": "entity_4102cbe01c3e4d6d9d08926d9560cb02",
+      "brand_scope": null,
+      "category_scope": null,
+      "status": "confirmed",
+      "source": "ysl"
+    },
+    {
+      "id": "alias_a93ac6b6599340e5bdcedd7be25dc74c",
+      "surface": "兰蔻",
+      "entity_id": "entity_0573ed68cb5c49b39eeb31beecc7bfa5",
+      "brand_scope": null,
+      "category_scope": null,
+      "status": "confirmed",
+      "source": "lancome"
+    },
+    {
+      "id": "alias_81058f75d07d4dedab369bc9b1593993",
+      "surface": "Lancôme",
+      "entity_id": "entity_0573ed68cb5c49b39eeb31beecc7bfa5",
+      "brand_scope": null,
+      "category_scope": null,
+      "status": "confirmed",
+      "source": "lancome"
+    },
+    {
+      "id": "alias_80b43368e7ff4344a5a7494bf66fa4f3",
+      "surface": "Lancome",
+      "entity_id": "entity_0573ed68cb5c49b39eeb31beecc7bfa5",
+      "brand_scope": null,
+      "category_scope": null,
+      "status": "confirmed",
+      "source": "lancome"
+    },
+    {
+      "id": "alias_a8b0165d0a894ae7b017e70b819823ab",
+      "surface": "芭比波朗",
+      "entity_id": "entity_9643a7b08b94433bb962828cb21f7938",
+      "brand_scope": null,
+      "category_scope": null,
+      "status": "confirmed",
+      "source": "bobbi"
+    },
+    {
+      "id": "alias_ff32ab0c720f49cca876a666fbcf7ba4",
+      "surface": "Bobbi Brown",
+      "entity_id": "entity_9643a7b08b94433bb962828cb21f7938",
+      "brand_scope": null,
+      "category_scope": null,
+      "status": "confirmed",
+      "source": "bobbi"
+    },
+    {
+      "id": "alias_67561ecb20f94b9ea51477bb90c7cb1a",
+      "surface": "卡姿兰",
+      "entity_id": "entity_a0169a263b2b452db88ad72aeccbc469",
+      "brand_scope": null,
+      "category_scope": null,
+      "status": "confirmed",
+      "source": "carslan"
+    },
+    {
+      "id": "alias_3aad9298bf864b9cad6729e21fec5bd2",
+      "surface": "Carslan",
+      "entity_id": "entity_a0169a263b2b452db88ad72aeccbc469",
+      "brand_scope": null,
+      "category_scope": null,
+      "status": "confirmed",
+      "source": "carslan"
+    },
+    {
+      "id": "alias_945296f862fb408c83f111918c55f7de",
+      "surface": "Burberry",
+      "entity_id": "entity_7a931cf748894be4b95fcfd467c4e6fa",
+      "brand_scope": null,
+      "category_scope": null,
+      "status": "confirmed",
+      "source": "burberry"
+    },
+    {
+      "id": "alias_2a808e8c785b40cbbca97d1408afcf5f",
+      "surface": "博柏利",
+      "entity_id": "entity_7a931cf748894be4b95fcfd467c4e6fa",
+      "brand_scope": null,
+      "category_scope": null,
+      "status": "confirmed",
+      "source": "burberry"
+    },
+    {
+      "id": "alias_84416f0b821e4f68937bcaee14b14958",
+      "surface": "Double Wear",
+      "entity_id": "entity_4933216c95274fe3b8f4737f0556e3d3",
+      "brand_scope": "entity_76fbcb1c75d446c99924214b3d2f69c0",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "estee"
+    },
+    {
+      "id": "alias_0bcf84a1afa247279598510cc90d0a5c",
+      "surface": "DW",
+      "entity_id": "entity_4933216c95274fe3b8f4737f0556e3d3",
+      "brand_scope": "entity_76fbcb1c75d446c99924214b3d2f69c0",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "estee"
+    },
+    {
+      "id": "alias_56b93e3bca7c449d8fa7f21bed24ec9d",
+      "surface": "DW粉底液",
+      "entity_id": "entity_4933216c95274fe3b8f4737f0556e3d3",
+      "brand_scope": "entity_76fbcb1c75d446c99924214b3d2f69c0",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "estee"
+    },
+    {
+      "id": "alias_ba39464e565d460c9c22fef8da7da06b",
+      "surface": "Double Wear 粉底液",
+      "entity_id": "entity_4933216c95274fe3b8f4737f0556e3d3",
+      "brand_scope": "entity_76fbcb1c75d446c99924214b3d2f69c0",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "estee"
+    },
+    {
+      "id": "alias_ecdfd49b990d4cfc9515133c5aaceae6",
+      "surface": "雅诗兰黛DW粉底液",
+      "entity_id": "entity_4933216c95274fe3b8f4737f0556e3d3",
+      "brand_scope": "entity_76fbcb1c75d446c99924214b3d2f69c0",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "estee"
+    },
+    {
+      "id": "alias_6974ae9a789041a796e7c0ec5388118d",
+      "surface": "沁水",
+      "entity_id": "entity_f44b43f00aa545c8866a1b8a5274eaa6",
+      "brand_scope": "entity_76fbcb1c75d446c99924214b3d2f69c0",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "estee"
+    },
+    {
+      "id": "alias_4b008986d7e94a0e871c8c8e87efc83a",
+      "surface": "沁水粉底液",
+      "entity_id": "entity_f44b43f00aa545c8866a1b8a5274eaa6",
+      "brand_scope": "entity_76fbcb1c75d446c99924214b3d2f69c0",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "estee"
+    },
+    {
+      "id": "alias_cba9ecd995714d01ba903f2f5d9b6069",
+      "surface": "雅诗兰黛沁水粉底液",
+      "entity_id": "entity_f44b43f00aa545c8866a1b8a5274eaa6",
+      "brand_scope": "entity_76fbcb1c75d446c99924214b3d2f69c0",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "estee"
+    },
+    {
+      "id": "alias_5deb1bdc065e4830848de43b6d7758f1",
+      "surface": "Futurist Aqua Brilliance",
+      "entity_id": "entity_f44b43f00aa545c8866a1b8a5274eaa6",
+      "brand_scope": "entity_76fbcb1c75d446c99924214b3d2f69c0",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "estee"
+    },
+    {
+      "id": "alias_fbd7c575262b4dfba7fc8fa8c3b3dc50",
+      "surface": "恒久粉底液",
+      "entity_id": "entity_75165c8516cf4b6689e8ab171d7d2b81",
+      "brand_scope": "entity_4102cbe01c3e4d6d9d08926d9560cb02",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "ysl"
+    },
+    {
+      "id": "alias_681610767ecc41b68d98ca84af9923ac",
+      "surface": "恒久",
+      "entity_id": "entity_75165c8516cf4b6689e8ab171d7d2b81",
+      "brand_scope": "entity_4102cbe01c3e4d6d9d08926d9560cb02",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "ysl"
+    },
+    {
+      "id": "alias_7bec4cb4f750453ea6cc795a518f4d4c",
+      "surface": "YSL恒久",
+      "entity_id": "entity_75165c8516cf4b6689e8ab171d7d2b81",
+      "brand_scope": "entity_4102cbe01c3e4d6d9d08926d9560cb02",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "ysl"
+    },
+    {
+      "id": "alias_4ea1ba374aa944f388dad5deb8892d42",
+      "surface": "YSL恒久粉底液",
+      "entity_id": "entity_75165c8516cf4b6689e8ab171d7d2b81",
+      "brand_scope": "entity_4102cbe01c3e4d6d9d08926d9560cb02",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "ysl"
+    },
+    {
+      "id": "alias_66d28448002b4ee2a599d0ead6005016",
+      "surface": "圣罗兰恒久粉底液",
+      "entity_id": "entity_75165c8516cf4b6689e8ab171d7d2b81",
+      "brand_scope": "entity_4102cbe01c3e4d6d9d08926d9560cb02",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "ysl"
+    },
+    {
+      "id": "alias_4286199c6e3c460e881495174a61e053",
+      "surface": "菁纯",
+      "entity_id": "entity_c259b1edcf794a1486d3e296ac0872be",
+      "brand_scope": "entity_0573ed68cb5c49b39eeb31beecc7bfa5",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "lancome"
+    },
+    {
+      "id": "alias_f2386f574d264430b0bc6b015e049472",
+      "surface": "菁纯粉底液",
+      "entity_id": "entity_c259b1edcf794a1486d3e296ac0872be",
+      "brand_scope": "entity_0573ed68cb5c49b39eeb31beecc7bfa5",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "lancome"
+    },
+    {
+      "id": "alias_d57792ae8543494ab2f4d7fa8ca5651e",
+      "surface": "兰蔻菁纯粉底液",
+      "entity_id": "entity_c259b1edcf794a1486d3e296ac0872be",
+      "brand_scope": "entity_0573ed68cb5c49b39eeb31beecc7bfa5",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "lancome"
+    },
+    {
+      "id": "alias_7c7686e660654869abed9d8303aa4446",
+      "surface": "兰蔻菁纯臻颜精华粉底液",
+      "entity_id": "entity_c259b1edcf794a1486d3e296ac0872be",
+      "brand_scope": "entity_0573ed68cb5c49b39eeb31beecc7bfa5",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "lancome"
+    },
+    {
+      "id": "alias_207116d7c7d54d9cbdbf3155b7b4ca00",
+      "surface": "虫草粉底液",
+      "entity_id": "entity_80608464082c4a628c193f59d1a5a8a6",
+      "brand_scope": "entity_9643a7b08b94433bb962828cb21f7938",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "bobbi"
+    },
+    {
+      "id": "alias_7d174d154727498f93c5b0eda4b83dcb",
+      "surface": "芭比波朗虫草粉底液",
+      "entity_id": "entity_80608464082c4a628c193f59d1a5a8a6",
+      "brand_scope": "entity_9643a7b08b94433bb962828cb21f7938",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "bobbi"
+    },
+    {
+      "id": "alias_db716214fc824d01ac1a0f71f6bcbc34",
+      "surface": "芭比布朗虫草粉底液",
+      "entity_id": "entity_80608464082c4a628c193f59d1a5a8a6",
+      "brand_scope": "entity_9643a7b08b94433bb962828cb21f7938",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "bobbi"
+    },
+    {
+      "id": "alias_4a3e3064f1af4847ab09eee6c6eb6cf6",
+      "surface": "夜猫系列",
+      "entity_id": "entity_13efe70d56e845cf89cbb7881749bcaf",
+      "brand_scope": "entity_a0169a263b2b452db88ad72aeccbc469",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "carslan"
+    },
+    {
+      "id": "alias_befcb0b9e1994dbdae05d55f1fa6a1c1",
+      "surface": "Beyond Wear Perfecting Matte Foundation",
+      "entity_id": "entity_57f8b36367ba4d028d53d5d9fe7d16a4",
+      "brand_scope": "entity_7a931cf748894be4b95fcfd467c4e6fa",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "burberry"
+    },
+    {
+      "id": "alias_081fdc3bd3f54cd3ad50ee606e54c1aa",
+      "surface": "Burberry Beyond Wear Perfecting Matte Foundation",
+      "entity_id": "entity_57f8b36367ba4d028d53d5d9fe7d16a4",
+      "brand_scope": "entity_7a931cf748894be4b95fcfd467c4e6fa",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "burberry"
+    },
+    {
+      "id": "alias_08205cd70005b2535fcce84924ec95ff",
+      "surface": "卡姿兰昼夜锁妆粉底液",
+      "entity_id": "entity_35ffd79e73d245499da4d4a9719f056a",
+      "brand_scope": "entity_a0169a263b2b452db88ad72aeccbc469",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "carslan"
+    },
+    {
+      "id": "alias_c4ae45ac331abb33e2981a22b511d472",
+      "surface": "卡姿兰时刻沁润粉底液",
+      "entity_id": "entity_56b45fb63db24b3a8088eafeb95e87b5",
+      "brand_scope": "entity_a0169a263b2b452db88ad72aeccbc469",
+      "category_scope": "粉底液",
+      "status": "confirmed",
+      "source": "carslan"
+    }
+  ],
+  "brand_edges": [
+    {
+      "from": "entity_539b91b9add74e9aa225f263d1fa80c1",
+      "to": "entity_ba832a4043024701adbe664965b030cf",
+      "source": "loccitane"
+    },
+    {
+      "from": "entity_3a469a5a53514ec58e6570bc6fddb646",
+      "to": "entity_73d40188397f4f659122590c58cd0f47",
+      "source": "caudalie"
+    },
+    {
+      "from": "entity_262bf2989caa4e8381ab7e132623bd0b",
+      "to": "entity_97ff4abc4e9b47598efbed2d730af083",
+      "source": "aesop"
+    },
+    {
+      "from": "entity_d58aa0aa2e6347b58be77dd2cfdad88c",
+      "to": "entity_4102cbe01c3e4d6d9d08926d9560cb02",
+      "source": "ysl"
+    },
+    {
+      "from": "entity_cf4ffc01e2324a3e8403934bc3f36662",
+      "to": "entity_0573ed68cb5c49b39eeb31beecc7bfa5",
+      "source": "lancome"
+    },
+    {
+      "from": "entity_0f44dbb385904410930690e22370856f",
+      "to": "entity_0573ed68cb5c49b39eeb31beecc7bfa5",
+      "source": "lancome"
+    },
+    {
+      "from": "entity_601284834681478a9d6bf20d4ae3bf38",
+      "to": "entity_9643a7b08b94433bb962828cb21f7938",
+      "source": "bobbi"
+    },
+    {
+      "from": "entity_8db79c03de4043bc8941bc320d7c2e48",
+      "to": "entity_9643a7b08b94433bb962828cb21f7938",
+      "source": "bobbi"
+    },
+    {
+      "from": "entity_936429c33eff426a9310da7ff85a345f",
+      "to": "entity_7a931cf748894be4b95fcfd467c4e6fa",
+      "source": "burberry"
+    }
+  ]
+}

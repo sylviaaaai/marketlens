@@ -1,0 +1,3 @@
+/* Decoration stays behind content and never intercepts a click. */
+.canvas .decor { display:block; }
+.decor .background-circle { position:absolute; box-sizing:border-box; max-width:720px; max-height:720px; border:1.5px solid; border-radius:50%; transform:translateX(-50%); pointer-events:none; }

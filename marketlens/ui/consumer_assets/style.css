@@ -1,0 +1,966 @@
+/* MarketLens 视觉样式。建议先修改 #ml-app 中的颜色、.page 的宽度、.panel 的圆角与间距。 */
+
+/* ===== 01 全局设计变量：主色、背景色、字体（优先调整这里） ===== */
+#ml-app {
+    --ink: #24272D;
+    --muted: #68717E;
+    --blue: #435c89;
+    --blue-dark: #344b75;
+    --line: #e1e4e9;
+    --paper: #f3f1e9;
+    --white: #fff;
+    --tint: #eff3f9;
+    --search-card-bg: #fffefa;
+    --search-card-border: #e5e0d6;
+    --search-field-bg: #f6f4ee;
+    --search-field-border: #e3dfd6;
+    --font: Arial,"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    --serif: Georgia,"Times New Roman",serif;
+}
+
+
+/* ===== 02 基础样式与页面渐变背景 ===== */
+* {
+    box-sizing: border-box;
+}
+
+[hidden] { display: none !important; }
+
+#ml-app {
+    margin: 0;
+    color: var(--ink);
+    font: 14px/1.6 var(--font);
+    --page-gradient:
+        radial-gradient(
+            ellipse at top right,
+            #DCE7F5 0%,
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse at bottom left,
+            #F1E7DB 0%,
+            transparent 65%
+        ),
+        #F8F7F4;
+    background: var(--page-gradient);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+button,input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .48;
+}
+
+button:focus-visible,input:focus-visible,a:focus-visible {
+    outline: 3px solid #92a9d0;
+    outline-offset: 3px;
+}
+
+button {
+    transition: background .16s,border-color .16s,transform .16s;
+}
+
+button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+svg {
+    flex-shrink: 0;
+}
+
+a {
+    color: inherit;
+}
+
+/* 多页导航沿用原有按钮外观。 */
+.topbar a, a.primary {
+    text-decoration: none;
+}
+
+
+/* ===== 03 顶部导航与品牌标识 ===== */
+.topbar {
+    margin: 0 auto;
+    width: calc(100% - 112px);
+    max-width: 1440px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #b8c0cb55;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    background: none;
+    padding: 0;
+    color: var(--ink);
+    font-size: 23px;
+    font-weight: 720;
+    letter-spacing: -1.1px;
+}
+
+.brand svg {
+    color: var(--blue);
+}
+
+nav {
+    display: flex;
+    gap: 26px;
+    align-items: center;
+}
+
+.navlink {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 0;
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.navlink:hover,.navlink.active {
+    color: var(--blue);
+}
+
+.navlink.active {
+    box-shadow: 0 2px var(--blue);
+}
+
+
+/* ===== 04 通用按钮（描边按钮、主按钮） ===== */
+.outline {
+    border: 1px solid #cbd2de;
+    background: #ffffffc9;
+    color: var(--blue);
+    border-radius: 8px;
+    padding: 9px 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.outline:hover {
+    background: #e9eef7;
+    border-color: #98a8c1;
+}
+
+.primary {
+    background: var(--blue);
+    color: #fff;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 11px 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.primary:hover:not(:disabled) {
+    background: var(--blue-dark);
+}
+
+
+/* ===== 05 页面宽度、首页标题及介绍 ===== */
+.page {
+    width: min(1040px,calc(100% - 64px));
+    margin: 0 auto;
+    flex: 1;
+}
+
+.hero {
+    text-align: center;
+    margin: 35px 0 23px;
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: .23em;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(39px,4.8vw,64px);
+    letter-spacing: -.045em;
+    line-height: 1.08;
+    margin: 12px 0 11px;
+    font-weight: 600;
+}
+
+.hero h2 {
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    margin: 0 0 4px;
+}
+
+.hero p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 14px;
+}
+
+
+/* ===== 06 白色搜索卡片、分区与搜索输入框 ===== */
+.panel {
+    background: var(--white);
+    border: 1px solid #dce1e8;
+    border-radius: 16px;
+    box-shadow: 0 14px 50px #263b5d0a,0 2px 5px #263b5d04;
+    padding: 27px 32px 24px;
+}
+
+.section {
+    padding: 20px 0;
+    border-bottom: 1px solid #eceef1;
+}
+
+.section:first-child {
+    padding-top: 0;
+}
+
+.section h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.section-heading p {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.searchbox {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #cfd6e0;
+    border-radius: 8px;
+    padding: 0 14px;
+    height: 47px;
+    transition: box-shadow .15s,border .15s;
+}
+
+.searchbox:focus-within {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px #435c8914;
+}
+
+.searchbox svg {
+    color: #77869d;
+}
+
+.searchbox input {
+    width: 100%;
+    border: 0;
+    background: none;
+    outline: none;
+    font-size: 16px;
+    color: var(--ink);
+}
+
+.searchbox input:focus-visible {
+    outline: none;
+}
+
+.searchbox input::placeholder {
+    color: #9aa2af;
+}
+
+.clear {
+    border: 0;
+    background: none;
+    padding: 3px;
+    display: flex;
+    color: #7b8595;
+    border-radius: 4px;
+}
+
+.clear[hidden], .dialog [hidden] {
+    display: none;
+}
+
+.clear:hover {
+    background: #eef1f5;
+}
+
+
+/* ===== 07 文字按钮与搜索选项（多选框） ===== */
+.linkbtn {
+    border: 0;
+    background: transparent;
+    color: var(--blue);
+    padding: 4px 0;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.linkbtn:hover {
+    text-decoration: underline;
+}
+
+.options {
+    display: grid;
+    gap: 10px 12px;
+}
+
+.sort-options {
+    grid-template-columns: repeat(5,minmax(0,1fr));
+}
+
+.word-options {
+    grid-template-columns: repeat(5,minmax(0,1fr));
+}
+
+.option {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background .15s,border .15s;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.option:hover {
+    border-color: #9eacc3;
+    background: #f8faff;
+}
+
+.option:has(input:checked) {
+    background: #edf2fa;
+    border-color: #b7c5dc;
+    color: #344e7a;
+}
+
+.option input {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    border: 1px solid #b3bdcb;
+    border-radius: 4px;
+    margin: 0;
+    display: grid;
+    place-content: center;
+    background: #fff;
+    cursor: pointer;
+}
+
+.option input:checked {
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+.option input:checked:after {
+    content: "";
+    width: 8px;
+    height: 4px;
+    transform: rotate(-45deg) translateY(-1px);
+    border-left: 2px solid white;
+    border-bottom: 2px solid white;
+}
+
+.option span {
+    overflow-wrap: anywhere;
+}
+
+
+/* ===== 08 预计搜索范围与数字统计 ===== */
+.summary {
+    margin: 20px 0 15px;
+    border-radius: 10px;
+    background: var(--tint);
+    padding: 14px 19px 12px;
+}
+
+.summary-title {
+    font-size: 12px;
+    font-weight: 650;
+    color: var(--blue);
+    margin-bottom: 8px;
+}
+
+.formula {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+    flex-wrap: wrap;
+}
+
+.metric {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.metric strong {
+    font-size: 27px;
+    line-height: 1;
+    font-weight: 620;
+    letter-spacing: -.04em;
+    font-variant-numeric: tabular-nums;
+}
+
+.metric span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.op {
+    font-size: 20px;
+    color: #8c98ab;
+    font-weight: 400;
+}
+
+.limit {
+    padding-left: 23px;
+    border-left: 1px solid #d5deeb;
+    margin-left: auto;
+}
+
+.limit strong {
+    font-size: 36px;
+    color: var(--blue);
+}
+
+.limit span {
+    color: var(--blue);
+    font-weight: 600;
+}
+
+.summary p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 10px 0 0;
+}
+
+
+/* ===== 09 开始搜索按钮及提示文字 ===== */
+.start {
+    height: 50px;
+    width: 100%;
+    font-size: 15px;
+    letter-spacing: .04em;
+}
+
+.helper {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin: 9px 0 0;
+}
+
+
+/* ===== 10 页脚与页面切换 ===== */
+.footer {
+    width: calc(100% - 112px);
+    max-width: 1440px;
+    margin: 28px auto 0;
+    padding: 15px 0 17px;
+    border-top: 1px solid #b8c0cb55;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #788290;
+    font-size: 11px;
+}
+
+.foot-left {
+    letter-spacing: .01em;
+}
+
+.prototype {
+    color: #657080;
+}
+
+.view[hidden] {
+    display: none !important;
+}
+
+
+/* ===== 11 历史搜索及子页面通用布局 ===== */
+.subpage {
+    padding: 47px 0 30px;
+}
+
+.subpage h1 {
+    font-size: 36px;
+    line-height: 1.2;
+    margin: 9px 0 8px;
+    letter-spacing: -.03em;
+}
+
+.subpage .lead {
+    color: var(--muted);
+    margin: 0;
+}
+
+.heading-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 26px;
+    gap: 16px;
+}
+
+.demo-note {
+    font-size: 12px;
+    background: #edf2fa;
+    color: var(--blue);
+    border-radius: 7px;
+    padding: 9px 13px;
+    margin-bottom: 18px;
+}
+
+/* 历史页提示条：取首页沙色实心圆叠在暖白底上的颜色。 */
+#history .demo-note {
+    background: #e6ddcc;
+    color: #554638;
+}
+
+.history-list {
+    padding: 0 24px;
+}
+
+.history-row {
+    display: grid;
+    grid-template-columns: 1.3fr 1.25fr .9fr 1.25fr;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.history-row:last-child {
+    border: 0;
+}
+
+.history-row.heading {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 16px 0;
+}
+
+.history-row strong {
+    font-size: 17px;
+    font-weight: 650;
+}
+
+.history-row small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.status {
+    font-size: 12px;
+    color: var(--blue);
+    background: var(--tint);
+    border-radius: 5px;
+    display: inline-block;
+    padding: 4px 8px;
+    margin-bottom: 4px;
+}
+
+
+/* ===== 12 设置页面、小红书登录及 API Key 输入 ===== */
+.settings-card {
+    margin-bottom: 18px;
+    padding: 24px 28px;
+}
+
+.settings-card h2 {
+    font-size: 21px;
+    margin: 6px 0;
+}
+
+.settings-card p {
+    margin: 0 0 18px;
+    color: var(--muted);
+}
+
+.settings-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.key-field {
+    display: flex;
+    gap: 12px;
+    border: 1px solid #cfd6e0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin: 6px 0 10px;
+}
+
+.key-field input {
+    border: 0;
+    outline: 0;
+    width: 100%;
+}
+
+.key-field button {
+    border: 0;
+    background: none;
+    color: var(--blue);
+    white-space: nowrap;
+}
+
+.setting-message {
+    min-height: 20px;
+    font-size: 12px;
+    color: var(--blue);
+    margin-top: 12px;
+}
+
+
+/* ===== 13 模拟搜索弹窗与进度条 ===== */
+.dialog {
+    border: 1px solid #dce1e8;
+    border-radius: 16px;
+    padding: 26px 30px;
+    width: min(510px,calc(100% - 36px));
+    color: var(--ink);
+    box-shadow: 0 24px 80px #263b5d29;
+}
+
+.dialog::backdrop {
+    background: #1c2b4266;
+    backdrop-filter: blur(3px);
+}
+
+.dialog h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+}
+
+.dialog p {
+    color: var(--muted);
+    margin: 8px 0;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.progress-track {
+    height: 8px;
+    background: #e5eaf2;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 22px 0 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--blue);
+    width: 0;
+    transition: width .4s;
+    border-radius: 10px;
+}
+
+.mini {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.search-summary {
+    font-weight: 600;
+    color: var(--blue);
+}
+
+
+/* ===== 14 小屏幕响应式布局 ===== */
+@media (max-width:760px) {
+    .topbar,.footer {
+        width: calc(100% - 32px);
+    }
+
+    .topbar {
+        height: 66px;
+    }
+
+    .brand {
+        font-size: 20px;
+        gap: 5px;
+    }
+
+    .brand svg {
+        width: 25px;
+    }
+
+    nav {
+        gap: 13px;
+    }
+
+    .navlink {
+        font-size: 12px;
+    }
+
+    .navlink svg {
+        display: none;
+    }
+
+    .outline {
+        padding: 8px 10px;
+    }
+
+    .page {
+        width: calc(100% - 32px);
+    }
+
+    .hero {
+        margin: 30px 0 22px;
+    }
+
+    .hero h2 {
+        font-size: 17px;
+    }
+
+    .hero p {
+        font-size: 12px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .word-options,.sort-options {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .formula {
+        gap: 12px;
+    }
+
+    .limit {
+        padding-left: 0;
+        border: 0;
+        margin-left: 0;
+        width: 100%;
+        padding-top: 8px;
+        border-top: 1px solid #d5deeb;
+    }
+
+    .history-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .history-row.heading {
+        display: none;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .settings-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .subpage {
+        padding-top: 30px;
+    }
+
+    .heading-row {
+        align-items: start;
+    }
+
+    .subpage h1 {
+        font-size: 30px;
+    }
+
+}
+
+
+/* ===== 15 减少动画偏好设置 ===== */
+@media (prefers-reduced-motion:reduce) {
+    *,*:before,*:after {
+        transition: none !important;
+    }
+
+}
+
+/* 首页双栏：仅覆盖搜索首页的布局和组件 */
+#ml-app {
+    /* 手动调整左右栏比例、卡片宽度、主标题字号 */
+    --home-columns: minmax(0, 2fr) minmax(0, 3fr);
+    --home-card-width: 780px;
+    --home-title-size: clamp(64px, 6.1vw, 92px);
+    /* 纯色背景：复用暖白变量，可在 --paper 中统一调整 */
+    --home-background: var(--paper);
+}
+
+/* 首页使用宽版画布，子页面保持原有宽度 */
+.page:has(#search:not([hidden])) { width: min(1400px, calc(100% - 96px)); display: flex; }
+#search {
+    width: 100%;
+    display: grid;
+    grid-template-columns: var(--home-columns);
+    /* 参考图的舒展栏间距：品牌区与表单之间留出清晰呼吸空间 */
+    gap: clamp(40px, 5.6vw, 84px);
+    align-items: center;
+    padding: 20px 0;
+    min-width: 0;
+}
+#search .hero { margin: 0; text-align: left; padding: 0 0 0 4px; }
+#search .eyebrow { font-size: 10px; letter-spacing: .18em; }
+/* 首页底纹：在品牌区两角加细线，保留大块纯色留白 */
+#search .hero {
+    --editorial-line: #435c8933;
+    position: relative;
+}
+
+#search .hero::before,
+#search .hero::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+}
+
+#search .hero::before {
+    inset: -30px auto auto 4px;
+    width: 112px;
+    height: 6px;
+    border-top: 1px solid var(--editorial-line);
+    border-left: 2px solid #435c8980;
+}
+
+#search .hero::after {
+    inset: auto 0 -32px auto;
+    width: clamp(48px, 7vw, 108px);
+    height: 32px;
+    border-right: 1px solid var(--editorial-line);
+    border-bottom: 1px solid var(--editorial-line);
+}
+/* 英文标题自然换行，保持杂志式衬线排版 */
+#search .hero h1 {
+    font-size: var(--home-title-size);
+    max-width: 6.4em;
+    font-weight: 400;
+    /* 细笔画衬线标题与紧凑行距，接近参考图的编辑排版 */
+    line-height: .97;
+    letter-spacing: -.06em;
+    margin: 28px 0 30px;
+}
+#search .hero h2 { font-size: clamp(18px, 1.55vw, 22px); font-weight: 400; margin-bottom: 15px; }
+#search .hero p { max-width: 27em; font-size: 15px; line-height: 1.95; }
+.research-flow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; list-style: none; margin: 38px 0 0; padding: 0; color: var(--blue); font-size: 12px; }
+.research-flow li[aria-hidden] { color: #9aa6b6; }
+/* 搜索卡片：宽度、圆角、内边距与柔和阴影 */
+#search-form { width: 100%; max-width: var(--home-card-width); justify-self: end; min-width: 0; border: 1px solid #e3dfd5; border-radius: 24px; padding: 24px 28px 20px; box-shadow: 0 16px 48px #403b3009; }
+.search-title { font-size: 23px; font-weight: 500; letter-spacing: -.035em; margin: 0 0 16px; }
+/* 功能文字使用干净的无衬线字体；输入框借鉴参考图的暖灰底与柔和边框 */
+#search .section h3 { font-size: 13px; font-weight: 600; }
+#search .searchbox { background: #faf9f5; border-color: #dedbd2; border-radius: 12px; }
+#search .searchbox:focus-within { border-color: var(--blue); }
+#search .start { border-radius: 12px; }
+/* 压缩表单间距，保持可读性和操作空间 */
+#search .section { padding: 8px 0; }
+#search .section:first-of-type { padding-top: 0; }
+#search .section-heading { margin-bottom: 8px; }
+#search .options { gap: 9px 12px; }
+#search .word-options { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+/* 桌面关键词五列两行；长产品名自然折行，不截断内容 */
+#search .word-options .option { padding: 8px; gap: 6px; font-size: 12px; }
+#search .summary { margin: 15px 0 13px; padding: 12px 15px; }
+#search .formula { gap: 10px; }
+#search .metric { gap: 5px; }
+#search .metric strong { font-size: 25px; }
+#search .limit { padding-left: 12px; }
+#search .limit strong { font-size: 30px; }
+#search .limit span { font-size: 11px; }
+#search .summary p { line-height: 1.6; }
+#search .start { height: 46px; }
+/* 中等桌面宽度：排序分两列，统计上限独立一行 */
+@media (min-width: 901px) and (max-width: 1200px) {
+    .page:has(#search:not([hidden])) { width: calc(100% - 64px); }
+    #search { gap: 28px; }
+    #search-form { padding: 22px; }
+    #search .sort-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #search .word-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #search .limit { width: 100%; margin-left: 0; padding: 9px 0 0; border-left: 0; border-top: 1px solid #d5deeb; }
+}
+/* 平板及手机：切换上下布局 */
+@media (max-width: 900px) {
+    .page:has(#search:not([hidden])) { width: min(700px, calc(100% - 40px)); }
+    #search { grid-template-columns: minmax(0, 1fr); gap: 30px; padding: 36px 0 8px; }
+    #search .hero { padding: 0; }
+    /* 小屏缩短顶线，隐藏靠近搜索卡片的底角线 */
+    #search .hero::before { inset: -15px auto auto 0; width: 64px; }
+    #search .hero::after { display: none; }
+    #search .hero h1 { font-size: clamp(52px, 8vw, 70px); margin: 18px 0; }
+    .research-flow { margin-top: 23px; }
+    #search-form { justify-self: stretch; }
+    #search .word-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+    .page:has(#search:not([hidden])) { width: calc(100% - 32px); }
+    #search-form { padding: 22px 18px 18px; }
+    #search .word-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #search .hero h2 { font-size: 18px; }
+    #search .hero p { font-size: 13px; }
+    .search-title { font-size: 21px; }
+    /* 极窄手机导航允许换行，避免横向溢出 */
+    .topbar { height: auto; min-height: 70px; gap: 12px; flex-wrap: wrap; padding: 14px 0; }
+    nav { gap: 14px; }
+}
+
+/* 登录后继续搜索：与首页共用导航、配色与会话草稿。 */
+.login-context { padding:18px 22px; margin-bottom:24px; background:#edf2f9; border:1px solid #cfdaea; border-radius:12px; }
+.login-context p { margin:6px 0; color:var(--muted); }
+.login-context a { color:var(--blue); }
+#xhs-status.connected { color:#34654c; background:#eaf2eb; }
+#continue-search { margin-top:12px; }

@@ -1,0 +1,189 @@
+/* 首页定稿：来自编辑版预览的当前配色、布局与圆形位置。 */
+#ml-app:has(#search:not([hidden])) { --home-background: #f6f4ee; overflow-x: clip; }
+                    .page:has(#search:not([hidden])) { width: min(1240px, calc(100% - 96px)); }
+                    #search { gap: clamp(36px, 6vw, 90px); isolation: isolate; }
+                    #search .hero { padding-left: 0; }
+                    /* 圆形分布在标题右上和流程右下，实色底依然连续。 */
+                    #search .hero::before {
+                        width: auto;
+                        height: auto;
+                        z-index: -1;
+                        border: 0;
+                    }
+                    #search .hero::after { display: none; }
+                    #search .eyebrow { display: flex; align-items: center; gap: 11px; letter-spacing: .16em; }
+                    #search .eyebrow::before { content: ''; width: 18px; height: 1px; background: currentColor; }
+                    #search .hero h1 {
+                        color: #262a32;
+                        font-size: clamp(57px, 6vw, 88px);
+                        line-height: 1;
+                        letter-spacing: -.065em;
+                        margin: 22px 0 26px;
+                    }
+                    #search .hero h2 { font-size: clamp(18px, 1.5vw, 22px); margin-bottom: 8px; }
+                    #search .hero p { max-width: 26em; font-size: 15px; line-height: 1.8; }
+                    #search .research-flow {
+                        width: fit-content;
+                        border-top: 1px solid #d5d0c5;
+                        margin: 30px 0 0;
+                        padding-top: 14px;
+                        font-weight: 600;
+                    }
+                    #search-form {
+                        background: var(--search-card-bg);
+                        border-color: var(--search-card-border);
+                        padding: 29px clamp(21px, 2.5vw, 36px) 21px;
+                        box-shadow: 0 10px 24px #39302507;
+                    }
+                    #search .search-title { font-size: 24px; font-weight: 600; margin-bottom: 20px; }
+                    #search .section { border-color: #edeae2; }
+                    #search .searchbox { background: var(--search-field-bg); border-color: var(--search-field-border); }
+                    #search .searchbox:focus-within { border-color: var(--blue); }
+                    #search .options { gap: 4px 6px; }
+                    #search .options .option {
+                        background: transparent;
+                        border-color: transparent;
+                        padding: 7px 4px;
+                        gap: 6px;
+                    }
+                    #search .options .option:has(input:checked) { background: #eaf0f8; }
+                    #search .options .option:hover { border-color: #b9c7db; }
+                    #search .summary { background: #f1f3f6; }
+                    @media (max-width: 900px) {
+                        .page:has(#search:not([hidden])) { width: min(700px, calc(100% - 36px)); }
+                        #search { gap: 26px; }
+                        #search .hero h1 { font-size: clamp(47px, 9vw, 66px); margin: 16px 0 19px; }
+                        #search .research-flow { margin-top: 18px; }
+                    }
+@media (min-width: 901px) {
+    #search { overflow-y: clip; }
+    #search .hero::before {
+        inset: -444px calc(-100% - 362px) -432px calc(-50% - 362px);
+        background: radial-gradient(circle at calc(58.800000% + -63.712000px) calc(19.000000% + 224.440000px), #c1957e 0 6px, transparent 7px),
+            radial-gradient(circle at calc(15.200000% + 251.952000px) calc(15.000000% + 253.400000px), transparent 258px, #8297b5 258.6px 259.4px, transparent 260px),
+            radial-gradient(circle at calc(45.600000% + 31.856000px) calc(1.000000% + 354.760000px), #bccbe0 0 26.5px, transparent 27.5px),
+            radial-gradient(circle at calc(70.000000% + -144.800000px) calc(12.000000% + 275.120000px), #ded0b9 0 80px, transparent 81px),
+            radial-gradient(circle at calc(14.400000% + 257.744000px) calc(83.000000% + -238.920000px), #b8c8df 0 33.5px, transparent 34.5px),
+            radial-gradient(circle at calc(62.000000% + -86.880000px) calc(91.000000% + -296.840000px), transparent 231.5px, #bda58d 232.1px 232.9px, transparent 233.5px),
+            radial-gradient(circle at calc(26.400000% + 170.864000px) calc(100.000000% + -362.000000px), #dfc8b9 0 10px, transparent 11px);
+    }
+}
+#search .hero::before, #search .hero::after { opacity: 0.65; }
+
+/* 宽屏放大内容区和文字，保留现有双栏比例和圆形参数。 */
+@media (min-width: 1201px) {
+    .page:has(#search:not([hidden])) {
+        width: min(1340px, calc(100% - 72px));
+    }
+
+    #search .hero h1 { font-size: clamp(76px, 6.6vw, 96px); }
+    #search .eyebrow { font-size: 11px; }
+    #search .hero h2 { font-size: clamp(21px, 1.7vw, 24px); }
+    #search .hero p { font-size: 16px; }
+    #search .research-flow { font-size: 13px; }
+
+    #search { gap: clamp(40px, 4.6vw, 68px); }
+}
+
+/* 桌面端把空间优先留给表单，并同步放大文字、数字和点击区域。 */
+@media (min-width: 901px) {
+    #search { --home-columns: minmax(0, 37fr) minmax(0, 63fr); }
+    #search-form { --home-card-width: 860px; }
+    #search .search-title { font-size: 30px; }
+    #search .section h3 { font-size: 16px; }
+    #search .section-heading p,
+    #search .linkbtn,
+    #search .summary p,
+    #search .summary-title,
+    #search .metric span,
+    #search .helper { font-size: 13px; }
+
+    #search .searchbox { height: 53px; }
+    #search .searchbox input { font-size: 18px; }
+    #search .options .option { min-height: 38px; font-size: 14px; }
+    #search .option input { width: 18px; height: 18px; flex-basis: 18px; }
+    #search .metric strong { font-size: 28px; }
+    #search .limit strong { font-size: 34px; }
+    #search .start { height: 54px; font-size: 17px; }
+}
+
+/* 高度充足时给各组多留一点空间，较矮窗口优先保留完整表单。 */
+@media (min-width: 1201px) and (min-height: 840px) {
+    #search .section { padding: 11px 0; }
+    #search .section:first-of-type { padding-top: 0; }
+}
+
+@media (min-width: 1201px) and (max-height: 800px) {
+    #search { padding-block: 15px; }
+    #search-form { padding-block: 20px 15px; }
+    #search .search-title { margin-bottom: 12px; }
+    #search .summary { margin-block: 11px; padding-block: 10px; }
+    #search .helper { margin-top: 6px; }
+}
+
+/* 大屏逐步增加两栏宽度和字号，避免内容在宽屏中央缩成一小块。 */
+@media (min-width: 1600px) {
+    #ml-app:has(#search:not([hidden])) {
+        --editorial-wide: clamp(1340px, calc(54vw + 476px), 1860px);
+    }
+
+    .page:has(#search:not([hidden])) { width: var(--editorial-wide); }
+    #ml-app:has(#search:not([hidden])) :is(.topbar, .footer) {
+        max-width: max(1440px, var(--editorial-wide));
+    }
+
+    #search { gap: clamp(68px, 4vw, 100px); }
+    #search .hero h1 { font-size: clamp(96px, 5.9vw, 126px); }
+    #search .hero h2 { font-size: clamp(24px, 1.4vw, 30px); }
+    #search .hero p { font-size: clamp(16px, 1vw, 20px); }
+    #search .eyebrow, #search .research-flow { font-size: clamp(13px, .7vw, 16px); }
+
+    #search-form {
+        --home-card-width: 1120px;
+        padding-inline: clamp(36px, 2vw, 48px);
+    }
+
+    #search .search-title { font-size: clamp(30px, 1.7vw, 38px); }
+    #search .section h3 { font-size: clamp(16px, .85vw, 20px); }
+    #search .options .option { font-size: clamp(14px, .8vw, 18px); }
+    #search .searchbox input { font-size: clamp(18px, .9vw, 21px); }
+    #search .summary-title, #search .metric span, #search .section-heading p,
+    #search .linkbtn, #search .summary p, #search .helper { font-size: clamp(13px, .72vw, 16px); }
+    #search .limit strong { font-size: clamp(34px, 1.65vw, 42px); }
+    #search .start { font-size: clamp(17px, .9vw, 21px); }
+}
+
+@media (min-width: 1800px) and (min-height: 960px) {
+    #search-form { padding-block: 36px 26px; }
+    #search .searchbox, #search .start { height: 64px; }
+    #search .options .option { min-height: 46px; }
+    #search .option input { width: 20px; height: 20px; flex-basis: 20px; }
+    #search .summary { padding: 16px 20px; }
+}
+
+/* 窄窗口定稿：保留预览中确认的四个圆，以及 70% 的图形强度。 */
+@media (max-width: 900px) {
+    html:has(#search:not([hidden])) { container-type: inline-size; }
+
+    #search {
+        /* 让装饰延伸到视口边缘，内容仍沿用原有留白。 */
+        width: 100cqw;
+        margin-inline: calc((100% - 100cqw) / 2);
+        padding-inline: calc((100cqw - 100%) / 2);
+        overflow: clip;
+    }
+
+    #search .hero::before {
+        /* 620px 以下同步缩小圆的半径和相对偏移，保持同一组构图。 */
+        --circle-unit: min(1px, .1612903226vw);
+        inset: -562px -642px -802px -1242px;
+        width: auto;
+        height: auto;
+        opacity: .7;
+        background:
+            radial-gradient(circle at calc(93% - 510.12px - 226.4 * var(--circle-unit)) calc(20% + 289.2px - 26.18 * var(--circle-unit)), #c1957e 0 calc(8.5 * var(--circle-unit)), transparent calc(9.5 * var(--circle-unit))),
+            radial-gradient(circle at calc(93% - 510.12px - 364.2 * var(--circle-unit)) calc(20% + 289.2px - 156.1 * var(--circle-unit)), transparent calc(239 * var(--circle-unit)), #8297b5 calc(239.6 * var(--circle-unit)) calc(240.4 * var(--circle-unit)), transparent calc(241 * var(--circle-unit))),
+            radial-gradient(circle at calc(93% - 510.12px - 77.4 * var(--circle-unit)) calc(20% + 289.2px + 49.36 * var(--circle-unit)), #bccbe0 0 calc(21.5 * var(--circle-unit)), transparent calc(22.5 * var(--circle-unit))),
+            radial-gradient(circle at calc(93% - 510.12px - 381.4 * var(--circle-unit)) calc(20% + 289.2px + 99.02 * var(--circle-unit)), #ded0b9 0 calc(30 * var(--circle-unit)), transparent calc(31 * var(--circle-unit)));
+    }
+}

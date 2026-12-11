@@ -1,0 +1,16 @@
+<main class="page">
+<section id="search"><div class="hero"><div class="eyebrow">Consumer Intelligence</div>
+<h1>Beyond the product.</h1><h2>发现真实消费者眼中的产品。</h2><p>从公开讨论中发现产品体验，追溯每一条观点的来源。</p>
+<ol class="research-flow" aria-label="研究流程"><li>搜索采集</li><li aria-hidden="true">→</li><li>AI 提取</li><li aria-hidden="true">→</li><li>产品洞察</li></ol></div>
+<form id="search-form" class="panel" aria-labelledby="search-title"><h2 id="search-title" class="search-title">开始一次产品研究。</h2><div class="section"><div class="section-heading"><h3><label for="category">产品名称</label></h3></div>
+<div class="searchbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.7" cy="10.7" r="6.7"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><input id="category" type="text" value="粉底液" placeholder="输入产品品类，例如粉底液、耳机" autocomplete="off" maxlength="60"><button class="clear" id="clear-category" type="button" aria-label="清空关键词"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div>
+<div class="section"><div class="section-heading"><div><h3>搜索排序</h3><p>多选 · 决定平台搜索顺序</p></div><button type="button" class="linkbtn" data-select="sort">全选</button></div>
+<div id="sort-options" class="options sort-options"></div></div>
+<div class="section"><div class="section-heading"><div><h3>扩展搜索词</h3><p>按需选择 · 自动组合产品名称与搜索意图</p></div><button type="button" class="linkbtn" data-select="word">全选</button></div>
+<div id="word-options" class="options word-options"></div></div>
+<div class="summary" aria-live="polite"><div class="summary-title">预计搜索范围</div>
+<div class="formula"><div class="metric"><strong id="word-count">3</strong><span>关键词</span></div><span class="op">×</span><div class="metric"><strong id="sort-count">1</strong><span>排序</span></div><span class="op">=</span><div class="metric"><strong id="combo-count">3</strong><span>搜索组合</span></div>
+<div class="metric limit"><strong id="hit-limit">60</strong><span>条搜索命中上限</span></div></div>
+<p>每组最多获取前 20 条结果，实际帖子数量将受去重及采集结果影响。</p></div>
+<button type="submit" id="start" class="primary start">开始搜索 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><p class="helper" id="search-helper">搜索与采集阶段不调用 AI 模型。</p></form></section>
+</main>

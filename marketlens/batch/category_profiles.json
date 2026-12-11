@@ -1,0 +1,6 @@
+{
+  "粉底液": {
+    "excluded_surface_terms": ["气垫", "粉霜", "妆前", "散粉", "口红", "外套"],
+    "basis": "Reuse the existing four-post scope isolation; category profile only, no product-specific identity rules."
+  }
+}

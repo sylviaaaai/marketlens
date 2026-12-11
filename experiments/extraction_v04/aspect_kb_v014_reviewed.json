@@ -1,0 +1,134 @@
+[
+  {
+    "aspect_id": "makeup_naturalness",
+    "canonical_name": "妆效自然度",
+    "definition": "妆面视觉上接近原生皮肤或明显有化妆痕迹的程度。",
+    "aliases": ["妆感自然度", "妆面自然度"],
+    "applicable_categories": ["粉底液", "底妆"],
+    "dimension": "妆效",
+    "inclusion_examples": ["像没涂粉底，挺自然", "整张脸看起来像戴了面具"],
+    "exclusion_examples": ["色号和脖子的肤色接近", "妆面偏哑光"],
+    "version": "0.1.4", "status": "active", "previous_ids": [], "normalize_candidate_aliases": true
+  },
+  {
+    "aspect_id": "base_makeup_moisture_feel",
+    "canonical_name": "滋润与拔干",
+    "definition": "涂粉底后皮肤感到滋润、干燥或被拔干的程度。",
+    "aliases": ["上脸滋润感", "保湿/拔干情况", "保湿性", "保湿性/不拔干", "保湿滋润度", "干燥感", "滋润度", "滋润度与拔干情况", "肤感滋润度"],
+    "applicable_categories": ["粉底液", "底妆"],
+    "dimension": "肤感",
+    "inclusion_examples": ["上脸很润", "越到下午越拔干"],
+    "exclusion_examples": ["先做好保湿就不卡粉", "满脸油光"],
+    "version": "0.1.4", "status": "active", "previous_ids": [], "normalize_candidate_aliases": true
+  },
+  {
+    "aspect_id": "shade_match",
+    "canonical_name": "色号适配度",
+    "definition": "粉底色号与使用者肤色、底调或所需提亮程度的匹配情况。",
+    "aliases": ["色号匹配度", "色号贴合度", "肤色贴合度", "肤色融合度", "色号匹配度/假白情况"],
+    "applicable_categories": ["粉底液", "底妆"],
+    "dimension": "妆效",
+    "inclusion_examples": ["在我脸上偏黄，和脖子不搭", "这个色号贴近我的肤色"],
+    "exclusion_examples": ["刚上脸是正常肤色，下午氧化变暗", "上脸很服帖"],
+    "version": "0.1.4", "status": "active", "previous_ids": [], "normalize_candidate_aliases": true
+  },
+  {
+    "aspect_id": "makeup_finish_sheen",
+    "canonical_name": "妆面光泽",
+    "definition": "上妆后妆面的视觉反光、光泽强弱及雾面或缎光等光泽表现。",
+    "aliases": ["光泽感", "妆效光泽", "妆效光泽度", "妆效光泽感", "妆面光泽感"],
+    "applicable_categories": ["粉底液", "底妆"],
+    "dimension": "妆效",
+    "inclusion_examples": ["妆面是柔和的缎光", "刷出来是哑光的"],
+    "exclusion_examples": ["T 区很快出油", "这个色号提亮一度"],
+    "version": "0.1.4", "status": "active", "previous_ids": [], "normalize_candidate_aliases": true
+  },
+  {
+    "aspect_id": "makeup_heaviness_powderiness",
+    "canonical_name": "妆感厚薄与粉感",
+    "definition": "妆面看起来或感觉薄透、厚重及粉感是否明显，包含叠涂后的此类变化。",
+    "aliases": ["妆感厚重度", "妆感轻薄度", "妆感厚度", "妆感厚薄", "妆面厚重感", "妆面轻薄度", "妆效轻薄度", "叠加厚重感", "上脸轻薄度", "粉感", "粉感程度", "局部粉感", "叠加粉感"],
+    "applicable_categories": ["粉底液", "底妆"],
+    "dimension": "妆效",
+    "inclusion_examples": ["叠两层也不厚重", "妆面粉感明显"],
+    "exclusion_examples": ["刚挤出来质地很稀", "鼻翼卡粉起皮", "粉质颗粒粗糙"],
+    "version": "0.1.4", "status": "active", "previous_ids": [], "normalize_candidate_aliases": true
+  },
+  {
+    "aspect_id": "breakout_feedback",
+    "canonical_name": "闷痘与闭口反馈",
+    "definition": "消费者描述自己使用产品时出现或未出现闷痘、闭口的情况。",
+    "aliases": ["致痘性", "致痘风险", "闷痘情况", "致痘性/闷闭口"],
+    "applicable_categories": ["粉底液", "底妆"],
+    "dimension": "使用反馈",
+    "inclusion_examples": ["用了几次开始长闭口", "我用它不闷痘"],
+    "exclusion_examples": ["买之前担心会闷痘", "只是觉得闷脸", "上脸刺痛泛红"],
+    "version": "0.1.4", "status": "active", "previous_ids": [], "normalize_candidate_aliases": true
+  },
+  {
+    "aspect_id": "base_makeup_fineness",
+    "canonical_name": "粉质细腻度",
+    "definition": "消费者感知到的粉质细腻、粗糙、颗粒感或均匀程度。",
+    "aliases": ["质地细腻度"],
+    "applicable_categories": ["粉底液", "底妆"],
+    "dimension": "感官",
+    "inclusion_examples": ["粉质细腻，没什么颗粒感", "粉质有点粗"],
+    "exclusion_examples": ["液体稀薄流动性强", "全脸看得出很厚的粉感"],
+    "version": "0.1.4", "status": "active", "previous_ids": [], "normalize_candidate_aliases": true
+  },
+  {
+    "aspect_id": "base_makeup_oil_control",
+    "canonical_name": "控油能力",
+    "definition": "上妆后皮肤出油、泛油或减少油光的表现。",
+    "aliases": ["控油效果", "控油/不泛油"],
+    "applicable_categories": ["粉底液", "底妆"],
+    "dimension": "妆效",
+    "inclusion_examples": ["下午 T 区还没泛油", "带妆两小时鼻子已经出油"],
+    "exclusion_examples": ["仕上有奶油光泽", "到下班妆还没脱落"],
+    "version": "0.1.4", "status": "active", "previous_ids": [], "normalize_candidate_aliases": true
+  },
+  {
+    "aspect_id": "skin_tolerance_feedback",
+    "canonical_name": "皮肤刺激与耐受反馈",
+    "definition": "消费者就使用后的刺痛、泛红、敏感反应或耐受情况给出的个人反馈。",
+    "aliases": ["刺激性", "温和性/致敏性", "致敏性", "致敏性/温和度", "温和度/刺激性", "皮肤耐受性"],
+    "applicable_categories": ["粉底液", "底妆"],
+    "dimension": "使用反馈",
+    "inclusion_examples": ["用了几次我都会泛红", "换季用也没有刺痛"],
+    "exclusion_examples": ["听说可能导致过敏", "上脸略厚，有点紧绷", "用完长了闭口"],
+    "version": "0.1.4", "status": "active", "previous_ids": [], "normalize_candidate_aliases": true
+  },
+  {
+    "aspect_id": "makeup_transfer_resistance",
+    "canonical_name": "抗蹭与转移",
+    "definition": "接触口罩、衣物、手或其他物体时，粉底被擦掉、留下印子或发生转移的程度。",
+    "aliases": ["防蹭能力", "抗蹭能力", "抗摩擦/防蹭", "抗转移性"],
+    "applicable_categories": ["粉底液", "底妆"],
+    "dimension": "妆效",
+    "inclusion_examples": ["戴口罩半天没蹭掉多少", "手指轻轻一按就有印子"],
+    "exclusion_examples": ["过了八小时还很完整", "出汗后没怎么脱妆"],
+    "version": "0.1.4", "status": "active", "previous_ids": [], "normalize_candidate_aliases": true
+  },
+  {
+    "aspect_id": "base_makeup_spreadability",
+    "canonical_name": "延展与好推开",
+    "definition": "上妆过程中粉底能否容易抹开、少量能铺开多大面积。",
+    "aliases": ["延展性", "延展性/易推度", "延展性/易推开度"],
+    "applicable_categories": ["粉底液", "底妆"],
+    "dimension": "使用",
+    "inclusion_examples": ["半边脸一滴就能推匀", "手抹很难推开"],
+    "exclusion_examples": ["拍完后紧贴皮肤", "泵头按压省力"],
+    "version": "0.1.4", "status": "active", "previous_ids": [], "normalize_candidate_aliases": true
+  },
+  {
+    "aspect_id": "base_makeup_comfort",
+    "canonical_name": "上脸舒适度",
+    "definition": "带妆时的舒适、紧绷、闷脸或透气等身体感受。",
+    "aliases": ["使用舒适度", "妆感舒适度", "皮肤舒适度", "肤感舒适度"],
+    "applicable_categories": ["粉底液", "底妆"],
+    "dimension": "肤感",
+    "inclusion_examples": ["带妆一整天也不紧绷", "上脸很闷，感觉不透气"],
+    "exclusion_examples": ["妆面看起来厚重但没有身体感受", "用完泛红刺痛", "皮肤感觉很干"],
+    "version": "0.1.4", "status": "active", "previous_ids": [], "normalize_candidate_aliases": true
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "version": "confirmed_alias_rules_20261119_1",
+  "brand_aliases": [
+    {"id":"brand_el", "canonical":"雅诗兰黛", "aliases":["雅诗兰黛","Estée Lauder","Estee Lauder"], "source":"https://www.esteelauder.com/product/643/22830/product-catalog/makeup/face/foundation/double-wear/stay-in-place-foundation-original-formula"},
+    {"id":"brand_ysl", "canonical":"YSL", "aliases":["YSL","圣罗兰","Yves Saint Laurent"], "source":"https://www.yslbeautycn.com/product/YSLAHN01/"},
+    {"id":"brand_shu", "canonical":"植村秀", "aliases":["植村秀","Shu Uemura"], "source":"https://www.shuuemura.jp/makeup/face-makeup/foundation/unlimited-lasting-fluid/SHU10128.html?dwvar_SHU10128_color=674"},
+    {"id":"brand_clarins", "canonical":"娇韵诗", "aliases":["娇韵诗","Clarins"], "source":"https://www.clarins.com.cn/makeup/double-serum-foundation-L1C"},
+    {"id":"brand_mufe", "canonical":"MAKE UP FOR EVER", "aliases":["玫珂菲","MAKE UP FOR EVER","Makeupforever"], "source":"https://weibo.com/makeupforeverchina"},
+    {"id":"brand_spelling", "canonical":"GirlsCrush", "aliases":["GirlsCrush","Girls Crush"], "source":"fixed audit: literal case/whitespace spelling only"}
+  ],
+  "family_aliases": [
+    {"id":"double_wear", "brand":"雅诗兰黛", "raw_brands":["DW"], "names":["dw粉底液","Double Wear 粉底液","doublewear粉底液"], "family":"Double Wear 粉底液", "tokens":["DW","Double Wear"], "source":"https://www.esteelauder.com/product/643/22830/product-catalog/makeup/face/foundation/double-wear/stay-in-place-foundation-original-formula"},
+    {"id":"dw_typed_abbreviation", "brand":"雅诗兰黛", "raw_brands":["DW"], "only_raw_brands":true, "names":["粉底液"], "family":"Double Wear 粉底液", "tokens":["DW","Double Wear"], "source":"fixed audit: user-confirmed typed DW family abbreviation; official Double Wear product page"},
+    {"id":"ysl_allhours", "brand":"YSL", "names":["恒久","恒久粉底液"], "family":"恒久粉底液", "tokens":["恒久"], "source":"https://www.yslbeautycn.com/product/YSLAHN01/"},
+    {"id":"clarins_double_serum", "brand":"娇韵诗", "names":["双萃粉底液","双萃精华粉底液"], "family":"双萃精华粉底液", "tokens":["双萃"], "source":"https://www.clarins.com.cn/makeup/double-serum-foundation-L1C"}
+  ],
+  "categories": [
+    {"id":"粉底液", "target":["粉底液"], "boundary_review":["气垫","粉霜","粉膏","粉底霜","隔离"], "non_target":["防晒","洁面","唇油","唇膏","散粉","粉饼","眼影","口红","唇泥","唇釉","腮红","粉底刷","粉扑","调色板","遮瑕","修容","睫毛","提亮液","香氛","多用膏","喷雾","甘油","吸油棒","高光"]},
+    {"id":"耳机", "target":["耳机","headphones","earbuds"]},
+    {"id":"手机", "target":["手机","smartphone"]}
+  ],
+  "category_conflicts": [
+    {"name_token":"粉底液", "mention_token":"遮瑕", "exceptions":["遮瑕力","粉底液"], "reason":"declared family is foundation but original mention denotes concealer; not silently repaired"}
+  ],
+  "generic_names":["", "粉底液","粉底","持妆粉底液","新款粉底液","新版粉底液","限定版粉底液","滋润粉底液","粉气垫","粉膏","防晒霜","洗面奶","面霜","唇油","散粉","粉饼","洁面","口红","耳机","手机","电脑","洗发水","headphones","earbuds","smartphone"],
+  "category_words":["粉底液","粉底","精华","持色","耳机","手机","headphones","earbuds","smartphone"],
+  "generation_pattern":"一代|二代|三代|[1-9]\\.0|水润版|白色干皮版(?:[（(][^）)]*[）)])?|黑色油皮版(?:[（(][^）)]*[）)])?",
+  "family_attribute_suffix":"[（(](?:w\\d+|象牙白)[）)]",
+  "attributes":[
+    {"key":"size", "pattern":"\\d+(?:\\.\\d+)?\\s*(?:ml|毫升|g|克)(?![A-Za-z])"},
+    {"key":"package", "pattern":"小样|中样|正装|赠品|超大罐"},
+    {"key":"storage", "pattern":"\\d+\\s*(?:GB|TB)\\b"},
+    {"key":"shade", "normalize":"upper", "categories":["粉底液","boundary_review"], "pattern":"(?<![\\w.])(?:\\d[A-Za-z]\\d|[A-Za-z]\\d{2}|[A-Za-z]{1,3}\\d|[0-9]{3}|\\d号色|象牙白|\\d度紫)(?![\\w.])"}
+  ]
+}

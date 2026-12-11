@@ -1,0 +1,490 @@
+[
+  {
+    "aspect_id": "overall_experience",
+    "canonical_name": "整体使用评价",
+    "definition": "消费者对产品整体使用体验作出的评价，未说明具体评价属性",
+    "applicable_categories": [
+      "*"
+    ],
+    "dimension": "整体体验",
+    "aliases": [
+      "整体感受",
+      "好用",
+      "使用评价",
+      "整体体验",
+      "整体使用体验",
+      "使用感受",
+      "整体评价",
+      "综合体验",
+      "整体好用程度",
+      "overall experience"
+    ],
+    "inclusion_examples": [
+      "这个真的很好用",
+      "我特别喜欢这款",
+      "用起来整体感觉很差"
+    ],
+    "exclusion_examples": [
+      "很滋润",
+      "香味很好闻",
+      "已经回购三次",
+      "好用，涂开以后一点也不黏"
+    ],
+    "version": "0.1.2",
+    "status": "active",
+    "previous_ids": []
+  },
+  {
+    "aspect_id": "price",
+    "canonical_name": "价格",
+    "definition": "支付金额及贵贱评价",
+    "aliases": [
+      "售价",
+      "贵不贵",
+      "价格感受",
+      "售价评价",
+      "price"
+    ],
+    "applicable_categories": [
+      "*"
+    ],
+    "dimension": "购买",
+    "inclusion_examples": [
+      "有点贵"
+    ],
+    "exclusion_examples": [
+      "值不值得买"
+    ],
+    "version": "0.1.2",
+    "status": "active",
+    "previous_ids": []
+  },
+  {
+    "aspect_id": "value",
+    "canonical_name": "性价比",
+    "definition": "在价格约束下的价值或体验",
+    "aliases": [
+      "值不值",
+      "性价比",
+      "价格价值比",
+      "value for money"
+    ],
+    "applicable_categories": [
+      "*"
+    ],
+    "dimension": "购买",
+    "inclusion_examples": [
+      "这个价位很值"
+    ],
+    "exclusion_examples": [
+      "只说售价"
+    ],
+    "version": "0.1.2",
+    "status": "active",
+    "previous_ids": []
+  },
+  {
+    "aspect_id": "packaging",
+    "canonical_name": "包装易用性",
+    "definition": "包装在操作和取用方面的便利性",
+    "aliases": [
+      "好挤",
+      "泵头",
+      "取用便利性",
+      "packaging usability"
+    ],
+    "applicable_categories": [
+      "*"
+    ],
+    "dimension": "使用",
+    "inclusion_examples": [
+      "按压取用方便"
+    ],
+    "exclusion_examples": [
+      "只评价图案或漏液"
+    ],
+    "version": "0.1.2",
+    "status": "active",
+    "previous_ids": []
+  },
+  {
+    "aspect_id": "scent",
+    "canonical_name": "香味",
+    "definition": "香气的气味、浓淡及偏好",
+    "aliases": [
+      "气味",
+      "味道",
+      "香型",
+      "香气",
+      "香味喜好",
+      "香味浓淡",
+      "气味偏好",
+      "味道喜好",
+      "scent",
+      "fragrance"
+    ],
+    "applicable_categories": [
+      "护手霜",
+      "粉底液",
+      "腮红"
+    ],
+    "dimension": "感官",
+    "inclusion_examples": [
+      "淡淡的花香"
+    ],
+    "exclusion_examples": [
+      "香味过半小时消失"
+    ],
+    "version": "0.1.2",
+    "status": "active",
+    "previous_ids": []
+  },
+  {
+    "aspect_id": "scent_duration",
+    "canonical_name": "留香时长",
+    "definition": "涂抹后香气实际持续多久",
+    "aliases": [
+      "留香",
+      "持香",
+      "留香时间",
+      "香味持久度",
+      "留香表现",
+      "留香能力",
+      "fragrance longevity"
+    ],
+    "applicable_categories": [
+      "护手霜"
+    ],
+    "dimension": "感官",
+    "inclusion_examples": [
+      "能留香两小时"
+    ],
+    "exclusion_examples": [
+      "香气闻着浓"
+    ],
+    "version": "0.1.2",
+    "status": "active",
+    "previous_ids": []
+  },
+  {
+    "aspect_id": "moisturizing",
+    "canonical_name": "保湿滋润",
+    "definition": "使用后缓解皮肤干燥或带来、维持滋润的体感或效果",
+    "aliases": [
+      "滋润度",
+      "保湿效果",
+      "保湿能力",
+      "保湿",
+      "滋润",
+      "滋润效果",
+      "保湿滋润度",
+      "滋润保湿",
+      "moisturizing effect",
+      "moisturising"
+    ],
+    "applicable_categories": [
+      "护手霜"
+    ],
+    "dimension": "功效",
+    "inclusion_examples": [
+      "干燥的皮肤用着很滋润",
+      "使用后依然干燥"
+    ],
+    "exclusion_examples": [
+      "只说质地油或厚"
+    ],
+    "version": "0.1.2",
+    "status": "active",
+    "previous_ids": []
+  },
+  {
+    "aspect_id": "absorption",
+    "canonical_name": "吸收表现",
+    "definition": "涂抹后被皮肤吸收的速度或程度",
+    "aliases": [
+      "吸收性",
+      "吸收速度",
+      "吸收",
+      "吸收度",
+      "好吸收",
+      "absorption"
+    ],
+    "applicable_categories": [
+      "护手霜"
+    ],
+    "dimension": "使用",
+    "inclusion_examples": [
+      "抹完很快吸收"
+    ],
+    "exclusion_examples": [
+      "涂后黏，不明确是否吸收"
+    ],
+    "version": "0.1.2",
+    "status": "active",
+    "previous_ids": []
+  },
+  {
+    "aspect_id": "texture",
+    "canonical_name": "产品质地",
+    "definition": "产品本身稀稠、厚薄、油膏或乳液状等特征",
+    "aliases": [
+      "质地",
+      "膏体",
+      "质地厚薄",
+      "质地稠度",
+      "texture"
+    ],
+    "applicable_categories": [
+      "护手霜",
+      "粉底液",
+      "腮红",
+      "面霜",
+      "身体乳"
+    ],
+    "dimension": "感官",
+    "inclusion_examples": [
+      "很轻薄的乳液质地"
+    ],
+    "exclusion_examples": [
+      "只评价干后黏手"
+    ],
+    "version": "0.1.2",
+    "status": "active",
+    "previous_ids": []
+  },
+  {
+    "aspect_id": "residue",
+    "canonical_name": "涂后残留感",
+    "definition": "使用后留下可感的黏腻、浮油、油膜或相关触感，包含明确无残留",
+    "aliases": [
+      "黏腻感",
+      "油膜感",
+      "涂后肤感",
+      "油腻感",
+      "黏腻",
+      "粘腻感",
+      "残留感",
+      "油膜",
+      "tacky afterfeel"
+    ],
+    "applicable_categories": [
+      "护手霜"
+    ],
+    "dimension": "感官",
+    "inclusion_examples": [
+      "使用后不黏",
+      "涂完留有油膜"
+    ],
+    "exclusion_examples": [
+      "膏体本身很厚",
+      "只说吸收快"
+    ],
+    "version": "0.1.2",
+    "status": "active",
+    "previous_ids": []
+  },
+  {
+    "aspect_id": "coverage",
+    "canonical_name": "遮瑕能力",
+    "definition": "遮盖斑点、痘印等瑕疵的程度",
+    "aliases": [
+      "遮瑕力",
+      "遮瑕",
+      "遮盖力",
+      "coverage"
+    ],
+    "applicable_categories": [
+      "粉底液"
+    ],
+    "dimension": "妆效",
+    "inclusion_examples": [
+      "痘印能遮住"
+    ],
+    "exclusion_examples": [
+      "颜色暗沉"
+    ],
+    "version": "0.1.2",
+    "status": "active",
+    "previous_ids": []
+  },
+  {
+    "aspect_id": "makeup_wear",
+    "canonical_name": "持妆能力",
+    "definition": "上妆后一段时间维持妆面状态的能力",
+    "aliases": [
+      "持妆力",
+      "持妆表现",
+      "持妆",
+      "持妆时长",
+      "makeup wear"
+    ],
+    "applicable_categories": [
+      "粉底液",
+      "腮红"
+    ],
+    "dimension": "妆效",
+    "inclusion_examples": [
+      "下午还没脱妆"
+    ],
+    "exclusion_examples": [
+      "刚上脸不均匀"
+    ],
+    "version": "0.1.2",
+    "status": "active",
+    "previous_ids": []
+  },
+  {
+    "aspect_id": "pigmentation",
+    "canonical_name": "显色度",
+    "definition": "上色强度或多次叠涂才能显色的程度",
+    "aliases": [
+      "饱和度",
+      "显色",
+      "上色强度",
+      "color payoff",
+      "colour payoff"
+    ],
+    "applicable_categories": [
+      "腮红"
+    ],
+    "dimension": "妆效",
+    "inclusion_examples": [
+      "轻扫一下就很显色"
+    ],
+    "exclusion_examples": [
+      "偏橘或偏冷"
+    ],
+    "version": "0.1.2",
+    "status": "active",
+    "previous_ids": []
+  },
+  {
+    "aspect_id": "audio_quality",
+    "canonical_name": "整体音质",
+    "definition": "没有细分音频维度时的总体声音质量判断",
+    "aliases": [
+      "音质",
+      "音质表现"
+    ],
+    "applicable_categories": [
+      "耳机"
+    ],
+    "dimension": "声音",
+    "inclusion_examples": [
+      "声音整体很棒"
+    ],
+    "exclusion_examples": [
+      "只说低频或音场"
+    ],
+    "version": "0.1.2",
+    "status": "active",
+    "previous_ids": []
+  },
+  {
+    "aspect_id": "noise_reduction",
+    "canonical_name": "降噪能力",
+    "definition": "耳机降低佩戴者听见的环境噪声的能力",
+    "aliases": [
+      "降噪效果",
+      "降噪性能",
+      "降噪",
+      "noise cancellation",
+      "noise reduction"
+    ],
+    "applicable_categories": [
+      "耳机"
+    ],
+    "dimension": "声音",
+    "inclusion_examples": [
+      "地铁噪音明显减弱"
+    ],
+    "exclusion_examples": [
+      "通话麦克风滤除背景噪音"
+    ],
+    "version": "0.1.2",
+    "status": "active",
+    "previous_ids": []
+  },
+  {
+    "aspect_id": "wear_comfort",
+    "canonical_name": "佩戴舒适度",
+    "definition": "产品接触耳朵或头部时的压力、疼痛及身体舒适程度",
+    "aliases": [
+      "耳部舒适度",
+      "夹耳",
+      "压头",
+      "压耳",
+      "戴久耳疼",
+      "wearing comfort",
+      "headband pressure"
+    ],
+    "applicable_categories": [
+      "耳机"
+    ],
+    "dimension": "佩戴",
+    "inclusion_examples": [
+      "戴久不压耳朵"
+    ],
+    "exclusion_examples": [
+      "运动时容易掉",
+      "走路时耳机容易掉"
+    ],
+    "version": "0.1.2",
+    "status": "active",
+    "previous_ids": []
+  },
+  {
+    "aspect_id": "wear_stability",
+    "canonical_name": "佩戴稳定性",
+    "definition": "耳机在运动或改变姿态时保持佩戴位置的能力",
+    "aliases": [
+      "不易掉",
+      "佩戴牢固",
+      "佩戴牢固度",
+      "fit stability"
+    ],
+    "applicable_categories": [
+      "耳机"
+    ],
+    "dimension": "佩戴",
+    "inclusion_examples": [
+      "跑步不掉"
+    ],
+    "exclusion_examples": [
+      "戴久耳朵疼"
+    ],
+    "version": "0.1.2",
+    "status": "active",
+    "previous_ids": []
+  },
+  {
+    "aspect_id": "makeup_colour_shift",
+    "canonical_name": "妆后色泽变化",
+    "definition": "有色妆品上脸后或随佩戴时间呈现的色泽、暗沉或氧化变化",
+    "aliases": [
+      "妆后肤色变化",
+      "底妆暗沉",
+      "氧化变色",
+      "暗沉与氧化",
+      "makeup colour shift"
+    ],
+    "applicable_categories": [
+      "粉底液",
+      "底妆",
+      "腮红"
+    ],
+    "dimension": "妆效",
+    "inclusion_examples": [
+      "早上色号合适，下午颜色变暗",
+      "氧化后腮红和原来的颜色不一样"
+    ],
+    "exclusion_examples": [
+      "原始色号偏黄",
+      "长期用后肤色改善",
+      "腮红上色强度高"
+    ],
+    "version": "0.1.2",
+    "status": "active",
+    "previous_ids": []
+  }
+]

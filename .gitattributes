@@ -1,0 +1,2 @@
+# Keep the frozen extraction prompt byte-for-byte compatible with its manifest.
+experiments/extraction_v2/extraction_v2_qwen_system_v0.3.txt text eol=lf

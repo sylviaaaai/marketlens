@@ -1,0 +1,14 @@
+services:
+  xiaohongshu-mcp:
+    image: xpzouying/xiaohongshu-mcp:v2.5.5
+    ports:
+      - "127.0.0.1:18060:18060"
+    environment:
+      AUTH_TOKEN: ${XHS_AUTH_TOKEN:?Set XHS_AUTH_TOKEN before starting the service}
+      COOKIES_PATH: /app/data/cookies.json
+      HOME: /app/data/home
+      XDG_CONFIG_HOME: /app/data/config
+    volumes:
+      - xhs-data:/app/data
+volumes:
+  xhs-data:
