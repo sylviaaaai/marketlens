@@ -6,7 +6,7 @@ MarketLens transforms unstructured social media discussions into structured, tra
 
 It is a research workbench for consumers and product researchers who want to understand what people actually say about products, compare recurring evaluation attributes, and inspect the original evidence behind each observation.
 
-![MarketLens search interface](docs/screenshots/search.png)
+![MarketLens search interface](docs/screenshots/search.webp)
 
 ## Why MarketLens?
 
@@ -26,11 +26,60 @@ For example, a comment such as *"This foundation darkens after a few hours on my
 | **4. Explore** | Browse aggregated brand and product insights, inspect evaluation attributes and sentiment, and trace observations to saved source text and discussion context. |
 | **5. Revisit** | Return to previous searches and analysis runs through history views. |
 
-### From collected discussions to consumer insights
+### 1. Collect and select relevant posts
 
-![MarketLens brand and product insights](docs/screenshots/products.png)
+Track search and collection progress, inspect engagement metrics, and choose which posts enter the AI analysis.
 
-The screenshot shows the brand-level result overview using synthetic test posts. Counts and sentiment distributions describe observed evidence rather than population-level consumer preferences.
+![Collection progress and post selection](docs/screenshots/collection.webp)
+
+### 2. Explore brand-level consumer insights
+
+An example foundation research run displays **182 brands, 2,028 valid evaluation records, and 458 research posts**. Brand cards highlight sentiment distributions and frequently discussed attributes, allowing users to explore the sample rather than rely on a single recommendation.
+
+![Foundation brand insights overview](docs/screenshots/brand-insights.webp)
+
+### 3. Drill down into product-level evidence
+
+Filter by product or series, evaluation attribute, and sentiment. Individual observations retain supporting text and usage conditions, and can be expanded to inspect the source discussion.
+
+![Product attributes, sentiment, and supporting evidence](docs/screenshots/product-detail.webp)
+
+These screenshots come from actual MVP research sessions. The foundation run was partially completed; AI-extracted observations have not been independently verified by a human. Counts describe the selected sample and are not representative market estimates.
+
+<details>
+<summary><strong>Additional screenshots — full workflow, history, and settings</strong></summary>
+
+#### Search history
+
+Resume earlier collection tasks and review their status.
+
+![Search history](docs/screenshots/search-history.webp)
+
+#### Post selection
+
+Control the analysis scope before proceeding to extraction.
+
+![Selected posts and extraction entry](docs/screenshots/post-selection.webp)
+
+#### Saved post snapshot
+
+Inspect a collected discussion before including it in the analysis. Source media is omitted from the public screenshot.
+
+![Saved post snapshot](docs/screenshots/source-snapshot.webp)
+
+#### Analysis history
+
+Review separate extraction runs, the selected post count, completion status, and resulting brand counts.
+
+![Analysis run history](docs/screenshots/analysis-history.webp)
+
+#### Connection settings
+
+Manage the local Xiaohongshu connection and the Qwen API configuration. The screenshot shows an unconfigured API key field.
+
+![Connection and API settings](docs/screenshots/settings.webp)
+
+</details>
 
 ## Technical highlights
 
@@ -60,7 +109,7 @@ The app freezes the selected post snapshots before extraction. The formal C2-R1 
 
 ## Install and launch
 
-The public repository includes the application code, public knowledge seeds, and synthetic tests, but not collected user data or credentials.
+The public repository includes the application code, public knowledge seeds, and synthetic tests, but not the underlying collected datasets or credentials.
 
 Use Python 3.11. The commands below use Windows PowerShell. On macOS/Linux, replace `.venv\Scripts\python` with `.venv/bin/python`.
 
