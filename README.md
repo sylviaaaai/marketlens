@@ -1,42 +1,46 @@
 # MarketLens MVP v0.5.0
 
-**Evidence-grounded consumer intelligence from social media discussions.**
+**Beyond the product — evidence-grounded consumer intelligence.**
 
-MarketLens transforms unstructured social media discussions into structured, evidence-linked product insights through LLM-based extraction, product entity resolution, and category-aware aspect normalization.
+MarketLens transforms unstructured social media discussions into structured, traceable product insights through LLM-based extraction, product entity resolution, and category-aware aspect normalization.
 
-Product reviews and comment threads contain valuable first-hand consumer feedback, but product aliases, fragmented discussions, and inconsistent evaluation language make it difficult to compare products systematically. MarketLens addresses this problem by turning selected posts and comments into standardized, traceable product observations while retaining their original evidence and context.
+It is a research workbench for consumers and product researchers who want to understand what people actually say about products, compare recurring evaluation attributes, and inspect the original evidence behind each observation.
 
-## What MarketLens does
+![MarketLens search interface](docs/screenshots/search.png)
 
-- **Discover:** Search Xiaohongshu using configurable product categories, keyword variants, and sort orders.
-- **Extract:** Identify product mentions, evaluation attributes, sentiment, usage conditions, and supporting evidence from selected discussions.
-- **Normalize:** Resolve product identities and map evaluation attributes to a shared knowledge base with category-specific applicability.
-- **Explore:** Browse aggregated brand, product, and attribute insights and trace individual observations back to their source snapshots and surrounding replies.
+## Why MarketLens?
+
+Product discussions on platforms such as Xiaohongshu are rich in consumer experience, but useful feedback is scattered across posts and replies. Product nicknames, inconsistent review language, and different usage conditions make systematic comparison difficult.
+
+Instead of generating a single recommendation or an unsupported summary, MarketLens organizes individual observations into a structured view of brands, products, evaluation attributes, sentiment, usage conditions, and source evidence.
+
+For example, a comment such as *"This foundation darkens after a few hours on my oily skin"* can be represented as an observation about a specific product, an oxidation-related attribute, negative sentiment, a usage condition, and the original supporting text. This is an illustrative example, not a reported finding.
+
+## Product experience
+
+| Step | What the user can do |
+| --- | --- |
+| **1. Discover** | Choose a product category, combine keyword variants and sort orders, and review the estimated search scope. |
+| **2. Collect** | Connect the local Xiaohongshu MCP service, collect posts and comments, and review results and saved post snapshots. |
+| **3. Analyze** | Select relevant posts, review the estimated cost, and authorize LLM extraction. |
+| **4. Explore** | Browse aggregated brand and product insights, inspect evaluation attributes and sentiment, and trace observations to saved source text and discussion context. |
+| **5. Revisit** | Return to previous searches and analysis runs through history views. |
+
+### From collected discussions to consumer insights
+
+![MarketLens brand and product insights](docs/screenshots/products.png)
+
+The screenshot shows the brand-level result overview using synthetic test posts. Counts and sentiment distributions describe observed evidence rather than population-level consumer preferences.
 
 ## Technical highlights
 
 | Challenge | Approach |
 | --- | --- |
-| Ambiguous product names and aliases | A product identity knowledge base, scoped alias rules, and explicit candidate and unresolved identity states help avoid forced attribution. |
-| Inconsistent review language | Aspect KB v0.1.4 standardizes evaluation attributes while accounting for category applicability. |
-| Untraceable AI-generated claims | Structured C2-R1 extraction validates response records, source identifiers, and evidence links before publication. |
-| Reproducibility and auditability | Frozen input snapshots, pinned extraction configurations, and run-specific artifacts preserve the context of each analysis. |
-| Collection and model costs | Configurable collection limits, analysis scope review, cost estimation, and explicit authorization before live extraction. |
-
-## Screenshots
-
-The search page and product insights were captured in Chrome from this release. The insights use synthetic posts.
-
-![MarketLens search setup](docs/screenshots/search.png)
-
-![MarketLens product insights with synthetic posts](docs/screenshots/products.png)
-
-## Workflow
-
-1. In **Search**, choose a category, keyword variants and sort orders.
-2. In **Settings**, connect to your local Xiaohongshu service and complete login. Run collection and review any partial results.
-3. Select posts, review the analysis scope and estimated cost, and explicitly authorize extraction.
-4. Browse brand and product insights. Use source snapshots, replies and search or analysis history to trace the results.
+| Ambiguous product names and aliases | Product identity knowledge base, scoped alias rules, and explicit candidate and unresolved states. |
+| Inconsistent review language | Shared attribute knowledge base (Aspect KB v0.1.4) with category-specific applicability. |
+| Untraceable AI-generated claims | Structured C2-R1 extraction with record and source-evidence validation before publication. |
+| Reproducibility and auditability | Frozen input snapshots, pinned extraction configurations, and run-specific artifacts. |
+| Collection and model costs | Configurable collection limits, scope review, cost estimation, and explicit authorization. |
 
 ## How it works
 
