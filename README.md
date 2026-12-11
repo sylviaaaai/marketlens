@@ -1,4 +1,4 @@
-# MarketLens MVP
+# MarketLens MVP v0.5.0
 
 MarketLens is a local research workbench for exploring what people say about products. Start with a category and search terms, collect posts and comments, and choose which posts to analyze. Review brands, products and attributes, then open the saved source and surrounding discussion behind a claim.
 
@@ -64,4 +64,6 @@ Possible future work includes broader public identity coverage, explicit review 
 
 ## Licensing
 
-The project license is pending the owner's decision. See [Third-party notices](docs/THIRD_PARTY.md) for separately licensed dependencies.
+Copyright © 2026 Yijun Liu. No open-source license is granted at this time.
+
+See [Third-party notices](docs/THIRD_PARTY.md) for separately licensed dependencies.

@@ -1,6 +1,6 @@
 # Third-party components and licensing
 
-The application's own licensing decision is pending. The upstream licenses below apply to the corresponding dependencies.
+MarketLens grants no open-source license for its own code at this time. The upstream licenses below continue to apply to the corresponding dependencies.
 
 | Component | Role | Upstream terms |
 |---|---|---|
