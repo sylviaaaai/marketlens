@@ -3,7 +3,7 @@ import base64,os,re,time
 import streamlit as st
 from marketlens.adapters.xiaohongshu_mcp import XiaohongshuMCP,load_auth
 from marketlens.research.mvp_collection import ROOT,locations
-from scripts.phase1d_baseline_collect import single_writer
+from marketlens.collection.locking import single_writer
 
 class OfflineMCP:
     def preflight(self):

@@ -11,7 +11,7 @@ from .database import connect
 from .access_cache import AccessCache,atomic_write
 from .run_export import read_run,export_run
 from marketlens.adapters.xiaohongshu_mcp import XiaohongshuMCP,load_auth,utc_now
-from scripts.phase1d_baseline_collect import single_writer
+from marketlens.collection.locking import single_writer
 
 ROOT=Path(__file__).resolve().parents[2]
 DEFAULT_DATA=ROOT/'local_data/phase1d_v05'

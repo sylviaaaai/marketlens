@@ -12,7 +12,7 @@ import streamlit as st
 from marketlens.research import mvp_collection as service
 from marketlens.ui import consumer_views as views
 from marketlens.ui import xhs_connection
-from scripts.phase1d_baseline_collect import single_writer
+from marketlens.collection.locking import single_writer
 
 ASSETS=views.ASSETS
 def asset(name):return (ASSETS/name).read_text(encoding='utf-8')
