@@ -1,4 +1,4 @@
-# MarketLens MVP v0.5.0
+# MarketLens MVP 
 
 **Beyond the product — evidence-grounded consumer intelligence.**
 
