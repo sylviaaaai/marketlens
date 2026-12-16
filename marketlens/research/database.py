@@ -5,7 +5,7 @@ from pathlib import Path
 import sqlite3
 
 ROOT = Path(__file__).resolve().parents[2]
-DDL = ROOT / "docs/phase1b_collection_dataset_schema/schema/marketlens_phase1b_schema_v0_2_1_candidate.sql"
+DDL = ROOT / "marketlens/database/sql/collection_v021.sql"
 DEFAULT_DB = ROOT / "local_data/phase1c_smoke/research_smoke.db"
 
 
