@@ -6,8 +6,8 @@ import random
 from marketlens.knowledge.identity import KnowledgeBase
 from marketlens.knowledge.identity.storage import connection,digest
 from marketlens.knowledge.identity.v03_adapter import load_original,adapt,reference,namespace,checked
-from experiments.product_identity_kb.cross_post_insights import identity_state,semantic_flags
-from experiments.product_identity_kb.candidate_grouping_eval import project_evidence,copy_inputs
+from .cross_post_insights import identity_state,semantic_flags
+from .evidence_projection import project_evidence,copy_inputs
 from .store import read,dump,now
 from .public_identity import PUBLIC_SEED, import_public_seed
 from marketlens.extraction.fusion import ASPECT_VERSIONS

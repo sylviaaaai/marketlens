@@ -14,3 +14,7 @@ marketlens/knowledge/aspects/*.json text eol=lf
 # Preserve identity source and prompt bytes used by run fingerprints.
 marketlens/knowledge/identity/*.py text eol=lf
 marketlens/knowledge/identity/*.txt text eol=lf
+
+# Preserve the moved aggregation sources used by run fingerprints.
+marketlens/batch/cross_post_insights.py text eol=lf
+marketlens/batch/evidence_projection.py text eol=lf

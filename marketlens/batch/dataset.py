@@ -104,7 +104,7 @@ def config(**updates):
     from marketlens.knowledge.identity import identity_recognition as ir
     cfg['identity_version']=dict(model=ir.MODEL,prompt_version=ir.VERSION,prompt_sha256=file_sha(ir.PROMPT),schema_sha256=digest(ir.SCHEMA))
     cfg['knowledge_code_sha256']={name:file_sha(PROJECT/name) for name in (
-        'marketlens/knowledge/identity/service.py','experiments/product_identity_kb/candidate_grouping_eval.py',
+        'marketlens/knowledge/identity/service.py',
         'marketlens/knowledge/identity/identity_recognition.py','marketlens/annotation/ai/identity_v2_rules.json')}
     if cfg.get('seed_kb') == str(PUBLIC_SEED):
         name = 'marketlens/batch/public_identity.py'
