@@ -37,16 +37,13 @@ ASPECTS = [dict(zip(KEYS, (*row[:-2], [row[-2]], [row[-1]])),
 def aspect_catalog(version):
     if version == VERSION:
         return ASPECTS
-    additions = {'0.1.3': ('0.1.2', 'aspect_kb_v013_reviewed.json'),
-                 '0.1.4': ('0.1.3', 'aspect_kb_v014_reviewed.json')}
-    if version in additions:
-        parent, filename = additions[version]
-        reviewed = Path(__file__).with_name(filename)
-        return [*aspect_catalog(parent), *json.loads(reviewed.read_text(encoding='utf8'))]
-    files = {'0.1.1':'aspect_kb_v011.json', '0.1.2':'aspect_kb_v012.json'}
-    if version not in files:
+    if version == REVIEWED_VERSION:
+        return json.loads(Path(__file__).with_name('aspect_kb_v014.json').read_text(encoding='utf8'))
+    if version not in MVP_ASPECT_VERSIONS:
         raise ValueError('unsupported_aspect_kb_version')
-    return json.loads(Path(__file__).with_name(files[version]).read_text(encoding='utf8'))
+    # Older supported catalogs are ordered views of the same reviewed rows.
+    included = MVP_ASPECT_VERSIONS[:MVP_ASPECT_VERSIONS.index(version) + 1]
+    return [row for row in aspect_catalog(REVIEWED_VERSION) if row['version'] in included]
 
 
 def aspect_snapshot(version, path):

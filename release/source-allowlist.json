@@ -1,5 +1,5 @@
 {
-  "base_commit": "b9bd242376f1eba8dd9e657b09a828920a7a9c5c",
+  "base_commit": "f46cd1b5fc96c6ad097be7463dec91bb9593ad9f",
   "files": {
     ".gitattributes": "f2cb9d23c7bb91c4e152a11f4d41617442b70de6e021e9ae56271a217e82ecc2",
     ".gitignore": "ba2ae31ec0b2b070c49418595db1e5b0e4e88ffac1c0a8bcddfd7e362e481bd7",
@@ -97,11 +97,8 @@
     "marketlens/database/sql/collection_v021.sql": "ba299581ca45bbb86f4faeb0284c983834078019cb7678ea82c709c3eaa1c825",
     "marketlens/knowledge/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "marketlens/knowledge/aspects/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "marketlens/knowledge/aspects/aspect_kb.py": "0da009e74d98b0431ec7756e792fbfcb16d77b6fd26b789fb430fe40d973af31",
-    "marketlens/knowledge/aspects/aspect_kb_v011.json": "3eb4ed61f70a5b1c5d179f44426bc80bb93987a6e5b21d2b7347041bbddeb2a9",
-    "marketlens/knowledge/aspects/aspect_kb_v012.json": "fff55b8e63ebbc4e9ed58f39b2f942e107b7d5a07894bdeb1fd3cf672d4d9a2b",
-    "marketlens/knowledge/aspects/aspect_kb_v013_reviewed.json": "6a4071a86af615214e3ca7f49a7052501f8ef022b3671eba6b448ae16915c164",
-    "marketlens/knowledge/aspects/aspect_kb_v014_reviewed.json": "39973f24d278204c563c189fc10731a3b3ead8ceaaac65e2e4eb68c605b3ab45",
+    "marketlens/knowledge/aspects/aspect_kb.py": "c5a3b772fe85fda01ee53dd79ebe044107a4d601b26daab7524f228151aea6cd",
+    "marketlens/knowledge/aspects/aspect_kb_v014.json": "3623cb191caba3d685d85a6c5b4f4209d063ba0ae0246ec247766b9eb9453c68",
     "marketlens/research/__init__.py": "ac9ec55768c6ef5f6409ef498da1bf8f685856d25e759e062964034ce026549e",
     "marketlens/research/access_cache.py": "7f78de51729487677463da36a94c1f4003caea3bac730ef43aebd9e28dbe0fdd",
     "marketlens/research/baseline_collector.py": "de44a539d292368d9cfdfcf2f7a8903f138a42c96acd05920c59e4f88e299fe8",
@@ -143,6 +140,7 @@
     "requirements.txt": "fb2a1453043428e1311d73dd4a183d8d30839303c244b7250c08ad41b42d7e67",
     "scripts/phase1d_baseline_collect.py": "6f075991afe0c2cbe35a8ad8e65dbc643e35d7abea38aefa55b0dc058bc7185d",
     "tests/conftest.py": "d582bcf7895339c3eeb21eb2139d943963a62aa31aa3fab96efae1c8f1852823",
+    "tests/research/test_aspect_kb.py": "01c09e4cbbb84ce1618a3682d5e359456a5d3348cbf2b9b178ddec2c90abcbc2",
     "tests/research/test_mvp_analysis.py": "021f71db8196e914080e17de95a109982640529905238911b24501ff43016570",
     "tests/research/test_mvp_collection.py": "8bf07b097eb09a55fe531762640443e63434a326e030ba245afe6581c2e2b43b",
     "tests/research/test_smoke.py": "67092d15ce78351b2fc70d4097995ff1e99bd44b05f942d9f4e34607d75e7bb0",
