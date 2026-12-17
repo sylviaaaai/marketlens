@@ -160,7 +160,7 @@ def scoped_insights(descriptor):
 
 def developer_key():
     if os.environ.get('MARKETLENS_DEVELOPER_MODE')!='1':raise ValueError('developer_mode_disabled')
-    from experiments.extraction_v2.run import api_key
+    from marketlens.extraction.run import api_key
     return api_key(None)  # Explicit local developer mode, environment only.
 
 def test_key(key):

@@ -10,8 +10,8 @@ from experiments.product_identity_kb.cross_post_insights import identity_state,s
 from experiments.product_identity_kb.candidate_grouping_eval import project_evidence,copy_inputs
 from .store import read,dump,now
 from .public_identity import PUBLIC_SEED, import_public_seed
-from experiments.extraction_v2.fusion import ASPECT_VERSIONS
-from experiments.extraction_v2.validation import record_checks
+from marketlens.extraction.fusion import ASPECT_VERSIONS
+from marketlens.extraction.validation import record_checks
 from marketlens.annotation.product_catalog_view import apply_publication_scope,catalog_statistics,countable,eligible,view_totals
 from marketlens.annotation.product_experience import experience_brands,experience_projection,experience_statistics
 

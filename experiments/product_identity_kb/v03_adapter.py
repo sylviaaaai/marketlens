@@ -7,9 +7,9 @@ import re
 from copy import deepcopy
 
 from marketlens.annotation.ai.entity_resolution import norm, resolve,name_normalize,name_in_text
-from experiments.extraction_v2.identity import match
-from experiments.extraction_v2.inputs import batch_record_is_active
-from experiments.extraction_v2.validation import source_index, target_linkage, validate
+from marketlens.extraction.identity import match
+from marketlens.extraction.inputs import batch_record_is_active
+from marketlens.extraction.validation import source_index, target_linkage, validate
 from .storage import canonical, connection, digest
 from .service import generic_identity_surface
 
@@ -170,7 +170,7 @@ def candidate_knowledge(kb, item, mention, *, directory=None):
         return None
     evidence = canonical(dict(kind='qwen_candidate_not_verified', source_id=mention['source_id'],
                               candidate_basis=mention['candidate_basis'], namespace=namespace(item)))
-    from experiments.extraction_v2.fusion import FUSED_VERSIONS
+    from marketlens.extraction.fusion import FUSED_VERSIONS
     brand = None
     if item['model_output']['schema_version'] in FUSED_VERSIONS:
         from .brand_evidence import BrandEvidence
@@ -309,7 +309,7 @@ def adapt(kb, items,*,corrections=()):
     if kb.mode != 'experiment':
         raise ValueError('real_adapter_requires_experiment_database')
     result = []
-    from experiments.extraction_v2.fusion import C2_VERSIONS, FUSED_VERSIONS
+    from marketlens.extraction.fusion import C2_VERSIONS, FUSED_VERSIONS
     from .brand_evidence import BrandEvidence
     directory = BrandEvidence.from_kb(kb) if any(item['model_output']['schema_version'] in FUSED_VERSIONS for item in items) else None
     # Seed all proposals first, so import order cannot silently remove ambiguity.

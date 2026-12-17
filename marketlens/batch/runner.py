@@ -5,10 +5,10 @@ import os
 import re
 from pathlib import Path
 from time import sleep,perf_counter
-from experiments.extraction_v2.inputs import batch_record_is_active
-from experiments.extraction_v2.run import api_key
-from experiments.extraction_v2.fusion import ASPECT_VERSIONS, configure_extraction, messages_for, schema_for
-from experiments.extraction_v2.validation import validate
+from marketlens.extraction.inputs import batch_record_is_active
+from marketlens.extraction.run import api_key
+from marketlens.extraction.fusion import ASPECT_VERSIONS, configure_extraction, messages_for, schema_for
+from marketlens.extraction.validation import validate
 from experiments.product_identity_kb.storage import digest,connection
 from experiments.product_identity_kb.v03_adapter import file_sha,adapt
 from experiments.product_identity_kb.identity_recognition import recognize,Budget
@@ -110,7 +110,7 @@ def preflight(store,rid):
                 errors.append('run_snapshot_changed')
         except (OSError, ValueError):
             errors.append('run_snapshot_unreadable')
-    if file_sha(PROJECT/'experiments/extraction_v2/validation.py')!=cfg['validator_sha256']:errors.append('validator_version_changed')
+    if file_sha(PROJECT/'marketlens/extraction/validation.py')!=cfg['validator_sha256']:errors.append('validator_version_changed')
     if file_sha(PROJECT/'experiments/product_identity_kb/v03_adapter.py')!=cfg['adapter_sha256']:errors.append('adapter_version_changed')
     if not cfg.get('knowledge_code_sha256') or not cfg.get('identity_version'):errors.append('config_version_pins_missing_recreate_manifest')
     with store.db() as c:update=c.execute("SELECT payload FROM events WHERE run_id=? AND action='execution_code_update' ORDER BY id DESC LIMIT 1",(rid,)).fetchone()

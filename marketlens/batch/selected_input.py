@@ -7,7 +7,7 @@ from .dataset import estimate,reusable,compatible_results
 from experiments.product_identity_kb.storage import digest
 from experiments.product_identity_kb.v03_adapter import file_sha
 from marketlens.research.database import connect
-from experiments.extraction_v2.validation import source_index
+from marketlens.extraction.validation import source_index
 
 def proofs(conn,selection):
     result=[]

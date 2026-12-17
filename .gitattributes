@@ -1,5 +1,8 @@
-# Keep the frozen extraction prompt byte-for-byte compatible with its manifest.
-experiments/extraction_v2/extraction_v2_qwen_system_v0.3.txt text eol=lf
+# Preserve prompt and extraction source bytes used by run fingerprints.
+marketlens/extraction/*.md text eol=lf
+marketlens/extraction/*.txt text eol=lf
+marketlens/extraction/*.json text eol=lf
+marketlens/extraction/*.py text eol=lf
 
 # Keep the collection DDL bytes stable on every checkout.
 marketlens/database/sql/collection_v021.sql text eol=lf
