@@ -3,8 +3,8 @@ import json
 from collections import defaultdict
 from pathlib import Path
 from .store import read,dump
-from experiments.product_identity_kb.storage import connection,digest
-from experiments.product_identity_kb.v03_adapter import file_sha,namespace
+from marketlens.knowledge.identity.storage import connection,digest
+from marketlens.knowledge.identity.v03_adapter import file_sha,namespace
 
 
 class IncrementalSnapshot:
@@ -52,7 +52,7 @@ class IncrementalSnapshot:
             for b in owners:parts[b].append(['event',e])
         # Include resolver source/rules: a code change can never reuse old decisions.
         from pathlib import Path
-        from experiments.product_identity_kb import service
+        from marketlens.knowledge.identity import service
         from marketlens.annotation.ai.entity_resolution import load_rules
         rules=digest([file_sha(Path(service.__file__)),load_rules(),self.VERSION,self.code_sha])
         self.global_key=digest([rules,sorted(parts.items(),key=lambda row:str(row[0]))])

@@ -3,9 +3,9 @@ from collections import Counter
 import json
 from pathlib import Path
 import random
-from experiments.product_identity_kb import KnowledgeBase
-from experiments.product_identity_kb.storage import connection,digest
-from experiments.product_identity_kb.v03_adapter import load_original,adapt,reference,namespace,checked
+from marketlens.knowledge.identity import KnowledgeBase
+from marketlens.knowledge.identity.storage import connection,digest
+from marketlens.knowledge.identity.v03_adapter import load_original,adapt,reference,namespace,checked
 from experiments.product_identity_kb.cross_post_insights import identity_state,semantic_flags
 from experiments.product_identity_kb.candidate_grouping_eval import project_evidence,copy_inputs
 from .store import read,dump,now
@@ -36,7 +36,7 @@ def open_kb(folder,manifest,cfg=None):
             copy_inputs(kb,[Path(s['path']).parent for s in seeds])
             with connection(path,True) as c:kb._event(c,marker,'resolve','applied',dict(source=manifest['seed_kb'],sha256=manifest['seed_kb_sha256']))
     if cfg and cfg['extraction']['prompt_version'] in ASPECT_VERSIONS:
-        from experiments.product_identity_kb.brand_evidence import install_reviewed_brands, seed_brand_aliases
+        from marketlens.knowledge.identity.brand_evidence import install_reviewed_brands, seed_brand_aliases
         seed_brand_aliases(kb, [s['path'] for s in seeds])
         install_reviewed_brands(kb)
     return kb
@@ -175,7 +175,7 @@ def aggregate(store,rid,kb,cfg,*,incremental=True):
         publication_policy=cfg.get('publication_policy', 'candidate_preview')),cfg['search_category'],decisions=decisions,
         include_legacy_aspects=not fused)
     if fused:
-        from experiments.product_identity_kb.brand_evidence import install_reviewed_brand_display_edges
+        from marketlens.knowledge.identity.brand_evidence import install_reviewed_brand_display_edges
         from .fusion_projection import project_fusion
         install_reviewed_brand_display_edges(kb)
         result['all_sources'] = sources_all

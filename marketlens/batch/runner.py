@@ -9,9 +9,9 @@ from marketlens.extraction.inputs import batch_record_is_active
 from marketlens.extraction.run import api_key
 from marketlens.extraction.fusion import ASPECT_VERSIONS, configure_extraction, messages_for, schema_for
 from marketlens.extraction.validation import validate
-from experiments.product_identity_kb.storage import digest,connection
-from experiments.product_identity_kb.v03_adapter import file_sha,adapt
-from experiments.product_identity_kb.identity_recognition import recognize,Budget
+from marketlens.knowledge.identity.storage import digest,connection
+from marketlens.knowledge.identity.v03_adapter import file_sha,adapt
+from marketlens.knowledge.identity.identity_recognition import recognize,Budget
 from .dataset import extraction_batches,extraction_request_config,extraction_signature,upper_tokens,price
 from .store import read,dump,now,PROJECT
 from .transport import Broker,BudgetStop,UncertainRequest,PauseRequested,RejectedRequest,NetworkCircuitOpen
@@ -111,7 +111,7 @@ def preflight(store,rid):
         except (OSError, ValueError):
             errors.append('run_snapshot_unreadable')
     if file_sha(PROJECT/'marketlens/extraction/validation.py')!=cfg['validator_sha256']:errors.append('validator_version_changed')
-    if file_sha(PROJECT/'experiments/product_identity_kb/v03_adapter.py')!=cfg['adapter_sha256']:errors.append('adapter_version_changed')
+    if file_sha(PROJECT/'marketlens/knowledge/identity/v03_adapter.py')!=cfg['adapter_sha256']:errors.append('adapter_version_changed')
     if not cfg.get('knowledge_code_sha256') or not cfg.get('identity_version'):errors.append('config_version_pins_missing_recreate_manifest')
     with store.db() as c:update=c.execute("SELECT payload FROM events WHERE run_id=? AND action='execution_code_update' ORDER BY id DESC LIMIT 1",(rid,)).fetchone()
     revision=json.loads(update[0]) if update else {}
@@ -120,7 +120,7 @@ def preflight(store,rid):
         if file_sha(PROJECT/name)!=sha:errors.append('knowledge_code_version_changed:'+name)
     for name,sha in revision.get('batch_code_sha256',cfg.get('batch_code_sha256',{})).items():
         if file_sha(PROJECT/name)!=sha:errors.append('batch_code_version_changed:'+name)
-    from experiments.product_identity_kb import identity_recognition as ir
+    from marketlens.knowledge.identity import identity_recognition as ir
     if cfg.get('identity_version') and (file_sha(ir.PROMPT)!=cfg['identity_version']['prompt_sha256'] or digest(ir.SCHEMA)!=cfg['identity_version']['schema_sha256']):errors.append('identity_prompt_or_schema_changed')
     if m.get('seed_kb') and file_sha(m['seed_kb'])!=m['seed_kb_sha256']:errors.append('identity_seed_changed')
     for source in m.get('seed_sources',[]):

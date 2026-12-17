@@ -2,8 +2,8 @@
 from collections import defaultdict
 import re,unicodedata
 from .product_catalog_view import main_product_projection,brand_projection,opinion_statistics
-from experiments.product_identity_kb.storage import digest
-from experiments.product_identity_kb.brand_evidence import brand_key
+from marketlens.knowledge.identity.storage import digest
+from marketlens.knowledge.identity.brand_evidence import brand_key
 
 
 def normalized(value):

@@ -2,9 +2,9 @@
 from copy import deepcopy
 from collections import Counter,defaultdict
 import json
-from .storage import canonical,connection,digest
+from marketlens.knowledge.identity.storage import canonical,connection,digest
 from .cross_post_insights import summarize
-from .brand_evidence import PREFIX as BRAND_PROJECTION_PREFIX
+from marketlens.knowledge.identity.brand_evidence import PREFIX as BRAND_PROJECTION_PREFIX
 
 def copy_inputs(kb,runs):
     for run in runs:kb.import_catalog(run/'experiment.db')

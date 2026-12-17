@@ -5,9 +5,9 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-from experiments.product_identity_kb import KnowledgeBase
-from experiments.product_identity_kb.brand_evidence import append_canonical_brand
-from experiments.product_identity_kb.storage import canonical, connection, digest
+from marketlens.knowledge.identity import KnowledgeBase
+from marketlens.knowledge.identity.brand_evidence import append_canonical_brand
+from marketlens.knowledge.identity.storage import canonical, connection, digest
 from marketlens.annotation.ai.entity_resolution import norm
 
 PUBLIC_SEED = Path(__file__).with_name('identity_seed_v1.json').resolve()

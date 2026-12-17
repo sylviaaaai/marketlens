@@ -346,7 +346,7 @@ def load_data(path):
         if not required <= set(data):
             raise ValueError('incomplete_fused_insights')
         return data
-    from experiments.product_identity_kb.storage import connection
+    from marketlens.knowledge.identity.storage import connection
     import re
     labels={};catalog={};confirmed_aliases={};all_aliases={};entity_states={}
     for run in {p['identity_run'] for p in data['posts']}:

@@ -10,3 +10,7 @@ marketlens/database/sql/collection_v021.sql text eol=lf
 # Preserve the versioned Aspect KB source and resource bytes.
 marketlens/knowledge/aspects/aspect_kb.py text eol=lf
 marketlens/knowledge/aspects/*.json text eol=lf
+
+# Preserve identity source and prompt bytes used by run fingerprints.
+marketlens/knowledge/identity/*.py text eol=lf
+marketlens/knowledge/identity/*.txt text eol=lf
