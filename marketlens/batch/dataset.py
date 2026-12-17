@@ -11,7 +11,7 @@ import uuid
 from experiments.extraction_v2.inputs import load_posts,batches
 from experiments.extraction_v2.run import prompt_config
 from experiments.extraction_v2.fusion import ASPECT_VERSIONS, C2_R1_VERSION, KB_VERSION, configure_extraction, messages_for, schema_for
-from experiments.extraction_v04.aspect_kb import MVP_ASPECT_VERSIONS
+from marketlens.knowledge.aspects.aspect_kb import MVP_ASPECT_VERSIONS
 from experiments.product_identity_kb.storage import digest
 from experiments.product_identity_kb.v03_adapter import file_sha,load_original
 from .store import PROJECT,DEFAULT_ROOT,now,dump,read
@@ -111,7 +111,7 @@ def config(**updates):
         cfg['knowledge_code_sha256'][name] = file_sha(PROJECT/name)
     if version in ASPECT_VERSIONS:
         for name in ('experiments/product_identity_kb/brand_evidence.py','experiments/extraction_v2/fusion.py',
-                     'experiments/extraction_v04/aspect_kb.py'):
+                     'marketlens/knowledge/aspects/aspect_kb.py'):
             cfg['knowledge_code_sha256'][name] = file_sha(PROJECT/name)
     if profile or cfg.get('separate_post'):
         name = 'experiments/extraction_v2/inputs.py'

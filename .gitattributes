@@ -3,3 +3,7 @@ experiments/extraction_v2/extraction_v2_qwen_system_v0.3.txt text eol=lf
 
 # Keep the collection DDL bytes stable on every checkout.
 marketlens/database/sql/collection_v021.sql text eol=lf
+
+# Preserve the versioned Aspect KB source and resource bytes.
+marketlens/knowledge/aspects/aspect_kb.py text eol=lf
+marketlens/knowledge/aspects/*.json text eol=lf

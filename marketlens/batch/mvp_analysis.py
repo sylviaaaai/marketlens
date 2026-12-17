@@ -7,7 +7,7 @@ from .public_identity import PUBLIC_SEED
 from .selected_input import inventory,preview
 from .runner import execute,publish,safe_error
 from experiments.product_identity_kb.storage import digest
-from experiments.extraction_v04.aspect_kb import REVIEWED_VERSION
+from marketlens.knowledge.aspects.aspect_kb import REVIEWED_VERSION
 from marketlens.research import mvp_collection as collection
 
 _threads={};_lock=threading.Lock()

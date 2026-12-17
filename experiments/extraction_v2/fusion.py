@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from .schema import CLAIM, IDENTITY, MENTION, SCHEMA, TEXT, array, obj
-from experiments.extraction_v04.aspect_kb import aspect_catalog, aspect_snapshot
+from marketlens.knowledge.aspects.aspect_kb import aspect_catalog, aspect_snapshot
 from experiments.product_identity_kb.storage import digest
 
 VERSION = 'extraction_v05_aspects'

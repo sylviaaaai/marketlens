@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import unicodedata
 from urllib.parse import urlparse
-from experiments.extraction_v04.aspect_kb import ASPECT_REVIEW_MIN_PENDING, ASPECT_REVIEW_MIN_SOURCES
+from marketlens.knowledge.aspects.aspect_kb import ASPECT_REVIEW_MIN_PENDING, ASPECT_REVIEW_MIN_SOURCES
 
 EXPERIENCES = '消费者体验与评价'
 PURCHASE_INFO = '购买、版本与产品信息'
