@@ -6,8 +6,8 @@ from .dataset import config,create_run
 from .public_identity import PUBLIC_SEED
 from .selected_input import inventory,preview
 from .runner import execute,publish,safe_error
-from experiments.product_identity_kb.storage import digest
-from experiments.extraction_v04.aspect_kb import REVIEWED_VERSION
+from marketlens.knowledge.identity.storage import digest
+from marketlens.knowledge.aspects.aspect_kb import REVIEWED_VERSION
 from marketlens.research import mvp_collection as collection
 
 _threads={};_lock=threading.Lock()
@@ -107,7 +107,9 @@ def prepare(job,selected,*,budget=1.0,store=None,options=None):
         return descriptor
 
 def task(rid,root=None):
-    store=Store(root or mvp_root())
+    root=Path(root or mvp_root())
+    if not (root/'tasks.db').is_file():raise ValueError('run_not_found')
+    store=Store(root)
     run=store.run(rid)
     d=read(Path(run['manifest']).parent/'mvp_analysis.json')
     return store,run,d
@@ -160,7 +162,7 @@ def scoped_insights(descriptor):
 
 def developer_key():
     if os.environ.get('MARKETLENS_DEVELOPER_MODE')!='1':raise ValueError('developer_mode_disabled')
-    from experiments.extraction_v2.run import api_key
+    from marketlens.extraction.run import api_key
     return api_key(None)  # Explicit local developer mode, environment only.
 
 def test_key(key):

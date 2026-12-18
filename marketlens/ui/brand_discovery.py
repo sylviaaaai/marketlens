@@ -1,7 +1,7 @@
 """Consumer discovery and detail views over the existing published projections."""
 from collections import defaultdict
 
-from experiments.product_identity_kb.brand_evidence import brand_key
+from marketlens.knowledge.identity.brand_evidence import brand_key
 from marketlens.annotation.ai.entity_resolution import load_rules
 from marketlens.annotation.product_catalog_view import (
     KIND_LABELS, aspect_groups, aspect_label, countable, opinion_statistics,

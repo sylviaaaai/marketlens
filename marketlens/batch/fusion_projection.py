@@ -3,10 +3,10 @@
 from collections import defaultdict
 import re
 
-from experiments.extraction_v2.fusion import aspect_index
-from experiments.extraction_v2.validation import validate_aspect
-from experiments.product_identity_kb.brand_evidence import BrandEvidence, VERSION, reviewed_brand_display_groups
-from experiments.product_identity_kb.cross_post_insights import summarize
+from marketlens.extraction.fusion import aspect_index
+from marketlens.extraction.validation import validate_aspect
+from marketlens.knowledge.identity.brand_evidence import BrandEvidence, VERSION, reviewed_brand_display_groups
+from .cross_post_insights import summarize
 from marketlens.annotation.product_catalog_view import (
     EXPERIENCES, apply_publication_scope, aspect_groups, countable, eligible, opinion_statistics,
 )

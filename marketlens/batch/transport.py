@@ -6,7 +6,7 @@ exactly-once cannot be promised: such requests block for reconciliation, not ret
 import json
 from pathlib import Path
 from time import perf_counter,sleep
-from experiments.product_identity_kb.storage import digest
+from marketlens.knowledge.identity.storage import digest
 from marketlens.annotation.ai import provider
 from .dataset import upper_tokens,price
 from .store import dump,read,now

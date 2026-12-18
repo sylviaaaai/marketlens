@@ -1,2 +1,2 @@
-"""Isolated synthetic Product Identity KB Phase 1."""
-from .service import KnowledgeBase
+"""Compatibility export for the product identity knowledge base."""
+from marketlens.knowledge.identity import KnowledgeBase

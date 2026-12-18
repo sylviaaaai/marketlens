@@ -8,12 +8,12 @@ from pathlib import Path
 import sqlite3
 import uuid
 
-from experiments.extraction_v2.inputs import load_posts,batches
-from experiments.extraction_v2.run import prompt_config
-from experiments.extraction_v2.fusion import ASPECT_VERSIONS, C2_R1_VERSION, KB_VERSION, configure_extraction, messages_for, schema_for
-from experiments.extraction_v04.aspect_kb import MVP_ASPECT_VERSIONS
-from experiments.product_identity_kb.storage import digest
-from experiments.product_identity_kb.v03_adapter import file_sha,load_original
+from marketlens.extraction.inputs import load_posts,batches
+from marketlens.extraction.run import prompt_config
+from marketlens.extraction.fusion import ASPECT_VERSIONS, C2_R1_VERSION, KB_VERSION, configure_extraction, messages_for, schema_for
+from marketlens.knowledge.aspects.aspect_kb import MVP_ASPECT_VERSIONS
+from marketlens.knowledge.identity.storage import digest
+from marketlens.knowledge.identity.v03_adapter import file_sha,load_original
 from .store import PROJECT,DEFAULT_ROOT,now,dump,read
 from .public_identity import PUBLIC_SEED
 
@@ -98,23 +98,23 @@ def config(**updates):
         if cfg.get('env_file'):
             raise ValueError('offline_credential_file_forbidden')
         cfg['offline'] = True
-    cfg['adapter_sha256']=file_sha(PROJECT/'experiments/product_identity_kb/v03_adapter.py')
-    cfg['validator_sha256']=file_sha(PROJECT/'experiments/extraction_v2/validation.py')
+    cfg['adapter_sha256']=file_sha(PROJECT/'marketlens/knowledge/identity/v03_adapter.py')
+    cfg['validator_sha256']=file_sha(PROJECT/'marketlens/extraction/validation.py')
     cfg['pricing']=deepcopy(PRICING)
-    from experiments.product_identity_kb import identity_recognition as ir
+    from marketlens.knowledge.identity import identity_recognition as ir
     cfg['identity_version']=dict(model=ir.MODEL,prompt_version=ir.VERSION,prompt_sha256=file_sha(ir.PROMPT),schema_sha256=digest(ir.SCHEMA))
     cfg['knowledge_code_sha256']={name:file_sha(PROJECT/name) for name in (
-        'experiments/product_identity_kb/service.py','experiments/product_identity_kb/candidate_grouping_eval.py',
-        'experiments/product_identity_kb/identity_recognition.py','marketlens/annotation/ai/identity_v2_rules.json')}
+        'marketlens/knowledge/identity/service.py',
+        'marketlens/knowledge/identity/identity_recognition.py','marketlens/annotation/ai/identity_v2_rules.json')}
     if cfg.get('seed_kb') == str(PUBLIC_SEED):
         name = 'marketlens/batch/public_identity.py'
         cfg['knowledge_code_sha256'][name] = file_sha(PROJECT/name)
     if version in ASPECT_VERSIONS:
-        for name in ('experiments/product_identity_kb/brand_evidence.py','experiments/extraction_v2/fusion.py',
-                     'experiments/extraction_v04/aspect_kb.py'):
+        for name in ('marketlens/knowledge/identity/brand_evidence.py','marketlens/extraction/fusion.py',
+                     'marketlens/knowledge/aspects/aspect_kb.py'):
             cfg['knowledge_code_sha256'][name] = file_sha(PROJECT/name)
     if profile or cfg.get('separate_post'):
-        name = 'experiments/extraction_v2/inputs.py'
+        name = 'marketlens/extraction/inputs.py'
         cfg['knowledge_code_sha256'][name] = file_sha(PROJECT/name)
     if profile:
         for name in ('marketlens/annotation/product_catalog_view.py',
@@ -146,11 +146,13 @@ def extraction_request_config(cfg):
 
 def extraction_signature(cfg):
     e=cfg['extraction']
+    pins = cfg['knowledge_code_sha256'] if cfg.get('separate_post') else {}
     return digest(dict(prompt_sha256=e['prompt_sha256'],prompt_version=e['prompt_version'],
         model=e['model'],params=e['params'],schema=cfg['schema_sha256'],
         **({'aspect_kb':digest(e.get('aspect_kb', []))} if e['prompt_version'] in ASPECT_VERSIONS else {}),
         **({'separate_post': True, 'max_chars': cfg['max_chars'],
-            'scoped_input_sha256': cfg['knowledge_code_sha256'].get('experiments/extraction_v2/inputs.py')}
+            'scoped_input_sha256': pins.get('marketlens/extraction/inputs.py',
+                                                pins.get('experiments/extraction_v2/inputs.py'))}
            if cfg.get('separate_post') else {})))
 
 
