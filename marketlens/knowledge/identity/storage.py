@@ -5,9 +5,10 @@ import json
 from pathlib import Path
 import sqlite3
 import tempfile
+from marketlens.database.paths import LEGACY_IDENTITY_ROOT, mvp_root
 
 # Preserve the existing database boundary independently of the source location.
-ROOT=Path(__file__).resolve().parents[3]/'experiments/product_identity_kb'
+ROOT=LEGACY_IDENTITY_ROOT
 APP_ID=0x4D4C4B31
 EXPERIMENT_APP_ID=0x4D4C4B32
 EXPERIMENT_ROOT=ROOT/'runs'
@@ -71,7 +72,7 @@ def create(path,*,synthetic=False):
 def create_experiment(path,*,provenance):
     """New, explicitly marked real-source experiment; never migrate an old DB."""
     path=Path(path).resolve()
-    if EXPERIMENT_ROOT.resolve() not in path.parents:raise ValueError('experiment_path_outside_isolated_runs')
+    if EXPERIMENT_ROOT.resolve() not in path.parents and mvp_root() not in path.parents:raise ValueError('experiment_path_outside_isolated_runs')
     if not isinstance(provenance,dict) or not provenance.get('input_sha256') or not provenance.get('run_id'):raise ValueError('experiment_provenance_required')
     path.parent.mkdir(parents=True,exist_ok=True)
     with path.open('xb'):pass
@@ -116,13 +117,15 @@ def database_mode(c):
 @contextmanager
 def connection(path,write=False):
     path=Path(path).resolve()
-    if ROOT not in path.parents and Path(tempfile.gettempdir()).resolve() not in path.parents:raise ValueError('isolated_database_required')
+    legacy_or_temp = ROOT in path.parents or Path(tempfile.gettempdir()).resolve() in path.parents
+    if not legacy_or_temp and mvp_root() not in path.parents:raise ValueError('isolated_database_required')
     c=sqlite3.connect(path.as_uri()+('?mode=rw' if write else '?mode=ro'),uri=True,timeout=10)
     c.row_factory=sqlite3.Row
     try:
         c.execute('PRAGMA foreign_keys=ON');c.execute('PRAGMA recursive_triggers=ON')
         mode=database_mode(c)
-        if mode=='experiment' and EXPERIMENT_ROOT.resolve() not in path.parents:raise ValueError('experiment_path_outside_isolated_runs')
+        if mode=='experiment' and EXPERIMENT_ROOT.resolve() not in path.parents and mvp_root() not in path.parents:raise ValueError('experiment_path_outside_isolated_runs')
+        if mode=='synthetic' and not legacy_or_temp:raise ValueError('isolated_database_required')
         if not write:c.execute('PRAGMA query_only=ON')
         c.execute('BEGIN IMMEDIATE' if write else 'BEGIN');yield c;c.commit()
     except BaseException:c.rollback();raise

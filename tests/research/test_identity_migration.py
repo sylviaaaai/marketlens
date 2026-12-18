@@ -24,7 +24,7 @@ def test_identity_resources_move_without_changing_the_database_boundary(tmp_path
     assert storage.ROOT == legacy
     assert storage.EXPERIMENT_ROOT == legacy / "runs"
     assert store.DEFAULT_ROOT == legacy / "runs/foundation_batch_v1"
-    assert store.MVP_ROOT == legacy / "runs/formal_mvp"
+    assert store.MVP_ROOT == store.PROJECT / "local_data/marketlens/analysis"
     cfg = mvp_analysis.settings("粉底液")
     assert not cfg["secondary_identity"] and cfg["identity_max_calls"] == 0
     assert cfg["adapter_sha256"] == dataset.file_sha(Path(v03_adapter.__file__))

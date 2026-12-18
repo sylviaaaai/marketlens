@@ -7,14 +7,9 @@ from pathlib import Path
 import sqlite3
 import uuid
 from datetime import datetime, timezone
+from marketlens.database.paths import LEGACY_IDENTITY_ROOT, MVP_ROOT, PROJECT, mvp_root
 
-PROJECT = Path(__file__).resolve().parents[2]
-DEFAULT_ROOT = PROJECT/'experiments/product_identity_kb/runs/foundation_batch_v1'
-MVP_ROOT = PROJECT/'experiments/product_identity_kb/runs/formal_mvp'
-
-
-def mvp_root():
-    return Path(os.environ.get('MARKETLENS_MVP_BATCH_ROOT', MVP_ROOT)).resolve()
+DEFAULT_ROOT = LEGACY_IDENTITY_ROOT/'runs/foundation_batch_v1'
 
 
 def now(): return datetime.now(timezone.utc).isoformat()

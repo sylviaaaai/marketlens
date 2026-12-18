@@ -107,7 +107,9 @@ def prepare(job,selected,*,budget=1.0,store=None,options=None):
         return descriptor
 
 def task(rid,root=None):
-    store=Store(root or mvp_root())
+    root=Path(root or mvp_root())
+    if not (root/'tasks.db').is_file():raise ValueError('run_not_found')
+    store=Store(root)
     run=store.run(rid)
     d=read(Path(run['manifest']).parent/'mvp_analysis.json')
     return store,run,d
