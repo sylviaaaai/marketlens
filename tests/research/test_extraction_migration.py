@@ -6,11 +6,10 @@ from marketlens.batch.store import PROJECT
 from marketlens.extraction import fusion, inputs, validation
 
 
-def test_extraction_compatibility_imports_share_the_implementation():
+def test_extraction_modules_load_without_legacy_packages(forbid_legacy_imports):
     for name in ("fusion", "identity", "inputs", "knowledge", "run", "schema", "validation"):
-        assert import_module(f"experiments.extraction_v2.{name}") is import_module(
-            f"marketlens.extraction.{name}"
-        )
+        module = import_module(f"marketlens.extraction.{name}")
+        assert Path(module.__file__) == PROJECT / "marketlens" / "extraction" / f"{name}.py"
 
 
 def test_formal_extraction_pins_resolve_to_the_runtime_package():

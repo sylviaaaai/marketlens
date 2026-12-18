@@ -1,5 +1,5 @@
 """Synthetic C2-R1 response builders used by release tests."""
-from .schema import VERSION
+from marketlens.extraction.schema import VERSION
 
 def mention(surface='DW粉底液', **changes):
     c=dict(brand='DW',family='粉底液',model=None,generation=None,variant=None,category='粉底液'); c.update(changes)

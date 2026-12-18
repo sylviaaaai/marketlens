@@ -1,8 +1,8 @@
 import json
 from pathlib import Path
 
-from experiments.extraction_v2.fusion import aspect_index, taxonomy
-from experiments.extraction_v2.validation import validate_aspect
+from marketlens.extraction.fusion import aspect_index, taxonomy
+from marketlens.extraction.validation import validate_aspect
 from marketlens.knowledge.aspects import aspect_kb
 
 

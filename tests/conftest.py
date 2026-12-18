@@ -1,5 +1,8 @@
 """Release tests use synthetic inputs and forbid live socket connections."""
+from importlib.abc import MetaPathFinder
 import sys
+
+import pytest
 
 
 def _offline_audit(event, _):
@@ -14,3 +17,16 @@ def _offline_audit(event, _):
 
 
 sys.addaudithook(_offline_audit)
+
+
+class _NoLegacyImports(MetaPathFinder):
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname.partition(".")[0] in {"experiments", "scripts"}:
+            raise AssertionError(f"Unexpected legacy source import: {fullname}")
+        return None
+
+
+@pytest.fixture
+def forbid_legacy_imports(monkeypatch):
+    assert all(name.partition(".")[0] not in {"experiments", "scripts"} for name in sys.modules)
+    monkeypatch.setattr(sys, "meta_path", [_NoLegacyImports(), *sys.meta_path])

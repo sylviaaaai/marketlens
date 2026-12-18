@@ -1,5 +1,4 @@
 from copy import deepcopy
-from importlib import import_module
 from pathlib import Path
 
 from marketlens.batch import cross_post_insights, dataset, evidence_projection, mvp_analysis
@@ -7,15 +6,11 @@ from marketlens.batch.store import PROJECT
 from marketlens.knowledge.identity import KnowledgeBase, storage
 
 
-def test_projection_compatibility_and_runtime_pins():
-    for former, current in (
-        ("candidate_grouping_eval", evidence_projection),
-        ("cross_post_insights", cross_post_insights),
-    ):
-        assert import_module(f"experiments.product_identity_kb.{former}") is current
+def test_projection_runtime_pins_without_legacy_packages(forbid_legacy_imports):
     cfg = mvp_analysis.settings("粉底液")
     for module in (evidence_projection, cross_post_insights):
         path = Path(module.__file__)
+        assert path.parent == PROJECT / "marketlens" / "batch"
         assert cfg["batch_code_sha256"][path.relative_to(PROJECT).as_posix()] == dataset.file_sha(path)
     assert "experiments/product_identity_kb/candidate_grouping_eval.py" not in cfg["knowledge_code_sha256"]
 

@@ -10,13 +10,13 @@ from marketlens.batch import mvp_analysis as m,dataset
 from marketlens.batch.store import Store,read
 from marketlens.batch.runner import preflight
 from marketlens.research.database import connect
-from experiments.extraction_v2.test_offline import output,mention,claim,target
-from experiments.extraction_v2.fusion import C2_R1_VERSION
+from tests.fixtures.extraction_responses import output,mention,claim,target
+from marketlens.extraction.fusion import C2_R1_VERSION
 
 @pytest.fixture
 def setup(collected,tmp_path,monkeypatch):
     job,adapter=collected
-    from experiments.product_identity_kb import storage
+    from marketlens.knowledge.identity import storage
     monkeypatch.setattr(storage,'EXPERIMENT_ROOT',tmp_path)
     store=Store(tmp_path/'analysis');monkeypatch.setattr(dataset,'DEFAULT_ROOT',store.root)
     # No previous platform fixtures, and only this test's isolated cache.
@@ -107,7 +107,7 @@ def test_empty_formal_seed_is_bound_to_public_catalog(setup, seed):
 
 
 def test_public_seed_runs_formal_analysis_from_empty_workspace(setup, monkeypatch):
-    from experiments.product_identity_kb.storage import connection
+    from marketlens.knowledge.identity.storage import connection
     from marketlens.batch.aggregate import open_kb
     from marketlens.batch.public_identity import PUBLIC_SEED
     from marketlens.research.mvp_collection import post_key
@@ -142,8 +142,8 @@ def test_public_seed_runs_formal_analysis_from_empty_workspace(setup, monkeypatc
 
 
 def test_public_seed_scopes_names_and_does_not_guess_identity(tmp_path, monkeypatch):
-    from experiments.product_identity_kb import storage
-    from experiments.product_identity_kb.brand_evidence import BrandEvidence
+    from marketlens.knowledge.identity import storage
+    from marketlens.knowledge.identity.brand_evidence import BrandEvidence
     from marketlens.batch.public_identity import PUBLIC_SEED, import_public_seed
 
     monkeypatch.setattr(storage, 'EXPERIMENT_ROOT', tmp_path)
@@ -186,8 +186,8 @@ def test_public_seed_scopes_names_and_does_not_guess_identity(tmp_path, monkeypa
 
 
 def test_public_seed_replays_novel_synthetic_posts(tmp_path, monkeypatch):
-    from experiments.extraction_v2.validation import validate
-    from experiments.product_identity_kb import storage
+    from marketlens.extraction.validation import validate
+    from marketlens.knowledge.identity import storage
     from marketlens.batch.aggregate import aggregate, open_kb
     from marketlens.batch.store import dump, now
 
@@ -373,7 +373,7 @@ def test_formal_r2_keeps_large_post_in_one_request_with_exact_sources():
 
 
 def test_formal_context_does_not_reuse_pronouns_or_unreviewed_cross_source_aliases(setup):
-    from experiments.product_identity_kb import KnowledgeBase
+    from marketlens.knowledge.identity import KnowledgeBase
     folder=setup[3]/'identity-scope';folder.mkdir()
     kb=KnowledgeBase.create_experiment(folder/'experiment.db',provenance={'run_id':'formal-context','input_sha256':'a'*64})
     brand=kb.register_candidate('外品', 'brand',evidence='历史候选')
@@ -386,7 +386,7 @@ def test_formal_context_does_not_reuse_pronouns_or_unreviewed_cross_source_alias
         assert kb.resolve_mention(mid)['entity_id'] is None
 
 
-def test_consumer_entry_publishes_frozen_selection_with_offline_responses(setup):
+def test_consumer_entry_publishes_frozen_selection_with_offline_responses(setup, forbid_legacy_imports):
     import sys
     from streamlit.testing.v1 import AppTest
     from marketlens.research.mvp_collection import post_key

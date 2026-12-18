@@ -9,14 +9,11 @@ from marketlens.batch import dataset, mvp_analysis, public_identity, store
 from marketlens.knowledge.identity import KnowledgeBase, identity_recognition, storage, v03_adapter
 
 
-def test_identity_compatibility_imports_share_the_implementation():
-    from experiments.product_identity_kb import KnowledgeBase as legacy_kb
-
-    assert legacy_kb is KnowledgeBase
+def test_identity_modules_load_without_legacy_packages(forbid_legacy_imports):
     for name in ("storage", "service", "brand_evidence", "v03_adapter", "identity_recognition"):
-        assert import_module(f"experiments.product_identity_kb.{name}") is import_module(
-            f"marketlens.knowledge.identity.{name}"
-        )
+        module = import_module(f"marketlens.knowledge.identity.{name}")
+        assert Path(module.__file__) == store.PROJECT / "marketlens" / "knowledge" / "identity" / f"{name}.py"
+    assert KnowledgeBase.__module__ == "marketlens.knowledge.identity.service"
 
 
 def test_identity_resources_move_without_changing_the_database_boundary(tmp_path):
