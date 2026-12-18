@@ -1,4 +1,4 @@
-# MarketLens MVP v0.5.0
+# MarketLens MVP v0.5.1
 
 **Beyond the product — evidence-grounded consumer intelligence.**
 
@@ -26,60 +26,15 @@ For example, a comment such as *"This foundation darkens after a few hours on my
 | **4. Explore** | Browse aggregated brand and product insights, inspect evaluation attributes and sentiment, and trace observations to saved source text and discussion context. |
 | **5. Revisit** | Return to previous searches and analysis runs through history views. |
 
-### 1. Collect and select relevant posts
+## Local app and public demo
 
-Track search and collection progress, inspect engagement metrics, and choose which posts enter the AI analysis.
+Run the app in this repository to collect fresh data through your local Xiaohongshu MCP service, authorize Qwen analysis, and keep the resulting snapshots and history on your machine.
 
-![Collection progress and post selection](docs/screenshots/collection.webp)
+The public Foundation Demo replays a fixed set of historical searches and previously computed analyses. It illustrates how to browse the workflow without connecting your own MCP service or submitting new Qwen jobs. [Open the Foundation Demo](https://marketlens-foundation-demo.onrender.com/)
 
-### 2. Explore brand-level consumer insights
-
-An example foundation research run displays **182 brands, 2,028 valid evaluation records, and 458 research posts**. Brand cards highlight sentiment distributions and frequently discussed attributes, allowing users to explore the sample rather than rely on a single recommendation.
-
-![Foundation brand insights overview](docs/screenshots/brand-insights.webp)
-
-### 3. Drill down into product-level evidence
-
-Filter by product or series, evaluation attribute, and sentiment. Individual observations retain supporting text and usage conditions, and can be expanded to inspect the source discussion.
-
-![Product attributes, sentiment, and supporting evidence](docs/screenshots/product-detail.webp)
-
-These screenshots come from actual MVP research sessions. The foundation run was partially completed; AI-extracted observations have not been independently verified by a human. Counts describe the selected sample and are not representative market estimates.
-
-<details>
-<summary><strong>Additional screenshots — full workflow, history, and settings</strong></summary>
-
-#### Search history
-
-Resume earlier collection tasks and review their status.
-
-![Search history](docs/screenshots/search-history.webp)
-
-#### Post selection
-
-Control the analysis scope before proceeding to extraction.
-
-![Selected posts and extraction entry](docs/screenshots/post-selection.webp)
-
-#### Saved post snapshot
-
-Inspect a collected discussion before including it in the analysis. Source media is omitted from the public screenshot.
-
-![Saved post snapshot](docs/screenshots/source-snapshot.webp)
-
-#### Analysis history
-
-Review separate extraction runs, the selected post count, completion status, and resulting brand counts.
-
-![Analysis run history](docs/screenshots/analysis-history.webp)
-
-#### Connection settings
-
-Manage the local Xiaohongshu connection and the Qwen API configuration. The screenshot shows an unconfigured API key field.
+The local settings screen below uses an empty API key field and an unchecked login status.
 
 ![Connection and API settings](docs/screenshots/settings.webp)
-
-</details>
 
 ## Technical highlights
 
@@ -116,10 +71,13 @@ Use Python 3.11. The commands below use Windows PowerShell. On macOS/Linux, repl
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python -c "from marketlens.research.database import initialize; from marketlens.research.mvp_collection import locations; initialize(locations()[1]).close()"
 .\.venv\Scripts\python -m streamlit run mvp_app.py --server.address 127.0.0.1 --server.port 8501
 ```
 
-Open [MarketLens on localhost](http://127.0.0.1:8501/). The home screen starts without a provider key, cookies, a database or an earlier MarketLens installation. See [setup and configuration](docs/SETUP.md) before live use and [中文使用说明](docs/USAGE.zh-CN.md) for a Chinese walkthrough.
+The initialization command prepares the collection database at the configured location. The home screen can open before that step, but the first search requires the database. Open the local app and follow the setup guide before collecting data. [MarketLens on localhost](http://127.0.0.1:8501/) · [Setup and configuration](docs/SETUP.md) · [中文使用说明](docs/USAGE.zh-CN.md)
+
+Fresh installations keep analysis tasks, caches, and publications under `local_data/marketlens/analysis/`. Installations with an existing legacy formal analysis directory continue to use it. [Data locations and overrides](docs/SETUP.md#configuration-boundaries)
 
 ## Offline tests
 
@@ -130,7 +88,7 @@ Install the test dependencies and run from the release directory:
 .\.venv\Scripts\python -m pytest -q
 ```
 
-The suite uses synthetic posts and simulated model responses. It blocks real network connections and needs no provider credentials or previous datasets.
+The suite uses synthetic posts and simulated model responses and needs no provider credentials or previous datasets.
 
 ## Limitations and possible extensions
 

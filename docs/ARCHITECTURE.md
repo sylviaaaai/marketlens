@@ -1,7 +1,8 @@
 # Runtime architecture
 
 - **Interface**. `mvp_app.py` mounts Streamlit with the local consumer HTML, CSS and JavaScript bundle. The same components render search, settings, collection, history and insights.
-- **Collection**. A local worker calls the read-oriented MCP HTTP facade. It records the search plan, attempts, post snapshots and comment hierarchy in SQLite. Media and sanitized artifacts are held in the user runtime directory.
-- **Analysis**. The user selects a set of collection snapshots. The formal profile pins the scope, prompt, schema, seed and input digests before C2-R1 extraction. The validator links in-scope evidence with source identifiers. Uncertain or invalid records remain distinguishable.
-- **Knowledge and publication**. The public catalog initializes the identity database, and scoped alias rules and append-only identity records support resolution. Aspect KB v0.1.4 normalizes attributes. The aggregation and evidence views read the run's own publication and source snapshots.
-- **Runtime data**. The release carries code, static assets, SQL schema, prompts, reviewed public knowledge and synthetic tests. The user's outputs remain in ignored runtime locations.
+- **Collection**. The `marketlens.research.mvp_collection` worker talks to the MCP HTTP facade through `marketlens/adapters/`. The schema in `marketlens/database/sql/` records the search plan, attempts, snapshots and comment hierarchy. Initialize this collection database before the first search.
+- **Analysis**. `marketlens/batch/` freezes the selected snapshots and records the scope, prompt, schema, seed and input digests. `marketlens/extraction/` builds C2-R1 requests and validates records and their source evidence.
+- **Knowledge and publication**. `marketlens/knowledge/identity/` uses a public catalog, scoped alias rules and append-only identity records. `marketlens/knowledge/aspects/` loads Aspect KB v0.1.4. Batch evidence projection and cross-post aggregation feed the run's publication and source views.
+- **Runtime data**. `marketlens/database/paths.py` resolves the formal analysis root for both the task ledger and its identity stores. A fresh checkout uses `local_data/marketlens/analysis/`. Existing legacy analysis directories continue to serve their original history. [Data locations](SETUP.md#configuration-boundaries)
+- **Compatibility and tests**. `experiments/` and `scripts/` contain legacy imports and a synthetic test fixture. The formal app imports its runtime implementation from `marketlens/`. Synthetic regression tests live under `tests/`.
