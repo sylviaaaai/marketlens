@@ -1,4 +1,4 @@
-# MarketLens MVP
+# MarketLens — 基于小红书的 AI 产品评价分析平台
 
 [English](README.md) | **简体中文**
 
