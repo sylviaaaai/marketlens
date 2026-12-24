@@ -92,11 +92,16 @@ Install the test dependencies and run from the release directory:
 
 The suite uses synthetic posts and simulated model responses and needs no provider credentials or previous datasets.
 
-## Limitations and possible extensions
+## Roadmap
+
+- **Develop a dedicated data collection module.** MarketLens currently collects data through the third-party open-source [Xiaohongshu MCP](https://github.com/xpzouying/xiaohongshu-mcp) project. Collecting large batches of posts and comments can take considerable time. I plan to build a dedicated collection module to improve collection efficiency and give MarketLens greater control over its collection workflow.
+- **Introduce attribute- and price-based product recommendations.** Early user feedback highlighted the need to find suitable products directly by filtering for desired evaluation attributes and price ranges. I plan to add this functionality, building on MarketLens's existing product-level evidence and incorporating price data, so users can narrow down suitable products according to their preferences and budget while inspecting the supporting consumer feedback.
+
+Both features are planned improvements, not functionality available in the current MVP.
+
+## Usage limitations
 
 Search coverage and comment depth depend on the source and configured collection limits. Model output may omit or misattribute evidence. Candidate and unresolved identities need review. Counts describe observed evidence in the selected sample. They do not estimate consumer prevalence or establish identity recognition accuracy. Model access and costs depend on your provider account.
-
-Possible future work includes broader public identity coverage, explicit review workflows and support for additional sources.
 
 ## Licensing
 
