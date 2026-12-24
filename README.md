@@ -1,4 +1,4 @@
-# MarketLens MVP
+# MarketLens — AI-Powered Product Review Analysis from Xiaohongshu
 
 **English** | [简体中文](README.zh-CN.md)
 
