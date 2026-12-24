@@ -1,5 +1,7 @@
 # MarketLens MVP
 
+**English** | [简体中文](README.zh-CN.md)
+
 **Beyond the product — evidence-grounded consumer intelligence.**
 
 MarketLens transforms unstructured social media discussions into structured, traceable product insights through LLM-based extraction, product entity resolution, and category-aware aspect normalization.
